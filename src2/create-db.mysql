@@ -1,0 +1,62 @@
+drop database HTTPTunnel;
+create database HTTPTunnel;
+use HTTPTunnel;
+
+# Registered users
+create table Users (
+	Name char(12) not null primary key,
+	Password char(8) not null,
+	Email char(64) not null,
+	AccountType char(8) not null,
+	Activated datetime,
+	Expired datetime
+) engine = InnoDB;
+
+# Logs
+create table TunnelLog (
+	ID int unsigned not null auto_increment primary key,
+	ConnectTime datetime not null,
+	ConnectServer varchar(32) not null,
+	CloseTime datetime,
+	RawBytesSent int unsigned,
+	RawBytesRecv int unsigned,
+	UserName char(12) not null,
+	ClientVersion char(16) not null,
+	ClientIP varchar(64) not null,
+	DestIP varchar(48) not null
+) engine = InnoDB;
+
+# Account types
+create table AccountTypes (
+	ID char(8) not null primary key,
+	Name char(32) not null,
+	Cost float(5,2) not null,
+	Bandwidth int unsigned not null,
+	NoTunnels int unsigned not null,
+	ActiveDays int unsigned not null
+) engine = InnoDB;
+
+# Pending PayPal orders
+create table Orders (
+	Invoice int unsigned not null auto_increment primary key,
+	User char(12) not null,
+	Received datetime not null,
+	Completed datetime,
+	Cancelled datetime
+) engine = InnoDB;
+
+
+# Create account types
+insert into AccountTypes values ("FREE", "Free 1 Week", 0.00, 15, 10, 7);
+insert into AccountTypes values ("B1M", "Bronze 1 Month", 3.50, 15, 20, 30);
+insert into AccountTypes values ("B6M", "Bronze 6 Month", 17.50, 15, 20, 182);
+insert into AccountTypes values ("S1M", "Silver 1 Month", 7.00, 25, 35, 30);
+insert into AccountTypes values ("S6M", "Silver 6 Month", 35.00, 25, 35, 182);
+insert into AccountTypes values ("G1M", "Gold 1 Month", 14.00, 75, 50, 30);
+insert into AccountTypes values ("G6M", "Gold 6 Month", 70.00, 75, 50, 182);
+insert into AccountTypes values ("PRM", "Premium", 0.00, 0, 0, 0);
+insert into AccountTypes values ("TEST", "Testing", 0.00, 48, 40, 0);
+
+# Create default users
+insert into Users values ("user", "password", "user@here.now.com", "TEST", now(), null);
+

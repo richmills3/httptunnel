@@ -1,0 +1,184 @@
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{957CC9CE-988A-4AAB-B627-7DF183F7963E}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>LibHTTPTunnel</RootNamespace>
+    <AssemblyName>LibHTTPTunnel</AssemblyName>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;DEBUG_TUN</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Mono.Security, Version=2.0.0.0, Culture=neutral, PublicKeyToken=0738eb9f132ed756, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\Program Files\Mono-1.2.6\lib\mono\2.0\Mono.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Mono.Security.Win32, Version=2.0.0.0, Culture=neutral, PublicKeyToken=0738eb9f132ed756, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\..\..\..\Program Files\Mono-1.2.6\lib\mono\2.0\Mono.Security.Win32.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AuditEvent.cs" />
+    <Compile Include="AuthDigest.cs" />
+    <Compile Include="Authenticator.cs" />
+    <Compile Include="AuthSettings.cs" />
+    <Compile Include="AuthSuccessEvent.cs" />
+    <Compile Include="CheckAckEvent.cs" />
+    <Compile Include="ClientAuthenticator.cs" />
+    <Compile Include="ClientConfigBlob.cs" />
+    <Compile Include="ClientServer.cs" />
+    <Compile Include="ClientSideConfig.cs" />
+    <Compile Include="ClientTunnel.cs" />
+    <Compile Include="ClientTunneler.cs" />
+    <Compile Include="ClientTunnelParms.cs" />
+    <Compile Include="Config.cs" />
+    <Compile Include="ConfigBlob.cs" />
+    <Compile Include="ConnectEvent.cs" />
+    <Compile Include="Connection.cs" />
+    <Compile Include="ConnectionErrorEvent.cs" />
+    <Compile Include="ConnectionManagementEvent.cs" />
+    <Compile Include="ConnectionManager.cs" />
+    <Compile Include="ConnectionStateEvent.cs" />
+    <Compile Include="ConnectProxy.cs" />
+    <Compile Include="ConnectResultEvent.cs" />
+    <Compile Include="DBUserDetails.cs" />
+    <Compile Include="DefaultServerAuthenticator.cs" />
+    <Compile Include="DummyRawConnection.cs" />
+    <Compile Include="Enums.cs" />
+    <Compile Include="ErrorMsgParms.cs" />
+    <Compile Include="Event.cs" />
+    <Compile Include="EventReceiver.cs" />
+    <Compile Include="Exceptions.cs" />
+    <Compile Include="Firewall.cs" />
+    <Compile Include="FlushConnectionEvent.cs" />
+    <Compile Include="GlobalConfigBlob.cs" />
+    <Compile Include="Globals.cs" />
+    <Compile Include="HTTPConnection.cs" />
+    <Compile Include="HTTPGetMsg.cs" />
+    <Compile Include="HTTPHeader.cs" />
+    <Compile Include="HTTPMsg.cs" />
+    <Compile Include="HTTPMsgParms.cs" />
+    <Compile Include="HTTPReader.cs" />
+    <Compile Include="HTTPRequestMsg.cs" />
+    <Compile Include="HTTPResponseMsg.cs" />
+    <Compile Include="HTTPTunneler.cs" />
+    <Compile Include="HTTPWriter.cs" />
+    <Compile Include="IdentifyEvent.cs" />
+    <Compile Include="LaunchServerTestEvent.cs" />
+    <Compile Include="LeakTunnelErrorEvent.cs" />
+    <Compile Include="Logger.cs" />
+    <Compile Include="LoggerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LoggerForm.Designer.cs" />
+    <Compile Include="MsgArrivedEvent.cs" />
+    <Compile Include="MsgParms.cs" />
+    <Compile Include="NewTunnelParmsEvent.cs" />
+    <Compile Include="NTLM.cs" />
+    <Compile Include="OptionsParser.cs" />
+    <Compile Include="Payload.cs" />
+    <Compile Include="PollTimeoutEvent.cs" />
+    <Compile Include="Predicate.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ProxySettings.cs" />
+    <Compile Include="Quotas.cs" />
+    <Compile Include="RawBuff.cs" />
+    <Compile Include="RawConnection.cs" />
+    <Compile Include="RawDataArrivedEvent.cs" />
+    <Compile Include="RawReader.cs" />
+    <Compile Include="RawWriter.cs" />
+    <Compile Include="Reader.cs" />
+    <Compile Include="ReadEvent.cs" />
+    <Compile Include="SecurityBuff.cs" />
+    <Compile Include="SendMsgEvent.cs" />
+    <Compile Include="SeqNo.cs" />
+    <Compile Include="Server.cs" />
+    <Compile Include="ServerAuthenticator.cs" />
+    <Compile Include="ServerAuthSettings.cs" />
+    <Compile Include="ServerConfigBlob.cs" />
+    <Compile Include="ServerServer.cs" />
+    <Compile Include="ServerSideConfig.cs" />
+    <Compile Include="ServerTunnel.cs" />
+    <Compile Include="ServerTunneler.cs" />
+    <Compile Include="ServerTunnelParms.cs" />
+    <Compile Include="ShutdownConnectionEvent.cs" />
+    <Compile Include="ShutdownTunnelEvent.cs" />
+    <Compile Include="SideConfig.cs" />
+    <Compile Include="Sock.cs" />
+    <Compile Include="SOCKSClientTunneler.cs" />
+    <Compile Include="SOCKSConnection.cs" />
+    <Compile Include="SOCKSReader.cs" />
+    <Compile Include="SockTunClient.cs" />
+    <Compile Include="SockTunClientConfigBlob.cs" />
+    <Compile Include="SockTunServer.cs" />
+    <Compile Include="SockTunServerConfigBlob.cs" />
+    <Compile Include="SSLSock.cs" />
+    <Compile Include="TCPSock.cs" />
+    <Compile Include="TCPSockTunClient.cs" />
+    <Compile Include="TCPSockTunServer.cs" />
+    <Compile Include="testcli.cs" />
+    <Compile Include="TestClientTunnel.cs" />
+    <Compile Include="TestServerTunnel.cs" />
+    <Compile Include="testsvr.cs" />
+    <Compile Include="TestTunnel.cs" />
+    <Compile Include="Time.cs" />
+    <Compile Include="TimedEvent.cs" />
+    <Compile Include="TuneSettings.cs" />
+    <Compile Include="Tunnel.cs" />
+    <Compile Include="TunnelConfig.cs" />
+    <Compile Include="Tunneler.cs" />
+    <Compile Include="TunnelerID.cs" />
+    <Compile Include="TunnelID.cs" />
+    <Compile Include="TunnelManagementEvent.cs" />
+    <Compile Include="TunnelParms.cs" />
+    <Compile Include="TunnelStateEvent.cs" />
+    <Compile Include="TunnelStats.cs" />
+    <Compile Include="TunnelUnviableEvent.cs" />
+    <Compile Include="UDPSilentEvent.cs" />
+    <Compile Include="UDPSock.cs" />
+    <Compile Include="UDPSockTunClient.cs" />
+    <Compile Include="UDPSockTunServer.cs" />
+    <Compile Include="URLCode.cs" />
+    <Compile Include="User.cs" />
+    <Compile Include="Utils.cs" />
+    <Compile Include="Writer.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="LoggerForm.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

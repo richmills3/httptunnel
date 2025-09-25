@@ -1,0 +1,3 @@
+grant all privileges on HTTPTunnel.* to htptadmin;
+set password for 'htptadmin' = password('htptadmin');
+
