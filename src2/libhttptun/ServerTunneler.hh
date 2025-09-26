@@ -45,7 +45,7 @@ class UDPSockTunServer;
 class ServerTunneler : public Tunneler {
 public:
    // Construction/destruction
-   ServerTunneler(Server* server) throw(TunnelError);
+   ServerTunneler(Server* server);
    virtual ~ServerTunneler();
 
 
@@ -62,21 +62,21 @@ public:
 	/**********/
 
 	// Notification of a new socket connection
-	virtual void newConnectionArrived(Sock* insock) throw(CommsError);
+	virtual void newConnectionArrived(Sock* insock);
 
 	// Notification that a tunnel has insufficient left/right connections to be viable
 	virtual void unviableTunnel(const TunnelID& tid);
 
 	// Notification of new tunneled/raw data arrival
 	virtual void rawDataArrived(unsigned int connID, const TunnelID& tid,
-		const RawBuff& raw) throw(LookupManagementError);
+		const RawBuff& raw);
 
 	// Check we have received an ack for some sent message
 	virtual void checkAckReceived(void);
 
 	// Notification of new HTTP message arrival
 	virtual void messageArrived(unsigned int connID, HTTPMsg* msg)
-		throw(LookupManagementError);
+;
 
 	// Notification of some new default tunnel parameters
 	virtual void newTunnelParms(TunnelParms* parms, const TunnelerID& tid);

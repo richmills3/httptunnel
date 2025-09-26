@@ -77,8 +77,7 @@ public:
 	virtual void reset(void) = 0;
 
 	// Update authentication scheme state
-	void updateAuthScheme(AuthScheme scheme, const std::vector<std::string>& parms)
-		throw(AuthProcessingError);
+	void updateAuthScheme(AuthScheme scheme, const std::vector<std::string>& parms);
 
 
 protected:

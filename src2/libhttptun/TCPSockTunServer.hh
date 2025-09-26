@@ -33,7 +33,7 @@ namespace HTTPTunnel {
 class TCPSockTunServer : public SockTunServer {
 public:
 	// Construction/destruction
-	TCPSockTunServer(const SockTunCallback* userCallback) throw(TunnelError);
+	TCPSockTunServer(const SockTunCallback* userCallback);
 	virtual ~TCPSockTunServer();
 
 protected:

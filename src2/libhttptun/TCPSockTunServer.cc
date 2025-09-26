@@ -41,7 +41,7 @@ extern Logger* g_pLogger;
 
 
 // Construction/destruction
-TCPSockTunServer::TCPSockTunServer(const SockTunCallback* userCallback) throw(TunnelError)
+TCPSockTunServer::TCPSockTunServer(const SockTunCallback* userCallback)
 : SockTunServer(userCallback), m_threadMgr()
 {
 	DPRINTV("TCPSockTunServer::TCPSockTunServer()");

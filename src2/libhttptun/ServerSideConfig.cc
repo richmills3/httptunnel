@@ -53,7 +53,7 @@ ServerSideConfig::ServerSideConfig(bool ssl, bool sockTun, std::string cert,
 	std::string firewallPorts, bool auth,
 	std::map<std::string, std::string> &passwds,
 	std::map<std::string, unsigned int> &tunnelnos,
-	std::map<std::string, unsigned int> &bandwidths) throw(AuthError)
+	std::map<std::string, unsigned int> &bandwidths)
 : SideConfig(Enums::TCP, ssl, sockTun, listenIP), m_useAuth(auth),
   m_firewall(0), m_cert(cert), m_certKey(certKey), m_userCallback(0),
   m_passwds(passwds), m_tunnelnos(tunnelnos), m_bandwidths(bandwidths)
@@ -64,7 +64,7 @@ ServerSideConfig::ServerSideConfig(bool ssl, bool sockTun, std::string cert,
 #else
 ServerSideConfig::ServerSideConfig(bool ssl, bool sockTun, std::string cert,
 	std::string certKey, IPAddr listenIP, std::string firewallIPs,
-	std::string firewallPorts, bool auth) throw(AuthError)
+	std::string firewallPorts, bool auth)
 : SideConfig(Enums::TCP, ssl, sockTun, listenIP), m_useAuth(auth),
   m_firewall(0), m_cert(cert), m_certKey(certKey), m_userCallback(0)
 {
@@ -148,7 +148,7 @@ unsigned int ServerSideConfig::getBandwidth(std::string user)
 
 
 // Turn authentication on/off
-void ServerSideConfig::setAuthenticate(bool auth) throw(AuthError)
+void ServerSideConfig::setAuthenticate(bool auth)
 {
 	m_useAuth = auth;
 }
@@ -166,7 +166,7 @@ void ServerSideConfig::setUserCallback(const SockTunCallback* cb)
 
 
 // Create authenticator
-void ServerSideConfig::createAuthenticator(void) throw(AuthError)
+void ServerSideConfig::createAuthenticator(void)
 {
 	// Create new one
 	if(m_useAuth) {

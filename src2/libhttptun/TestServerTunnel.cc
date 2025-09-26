@@ -133,7 +133,6 @@ void TestServerTunnel::recordConnectionError(TunnelErrorType errType)
 
 // Create payload for tunneled msg to send to the destination - Caller holds mutex
 void TestServerTunnel::makeTunnelPayload(RawBuff& data, bool& split, unsigned int max)
-	throw(MemoryError)
 {
 	unsigned int payloadLen = 0;
 

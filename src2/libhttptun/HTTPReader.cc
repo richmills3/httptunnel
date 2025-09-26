@@ -95,7 +95,6 @@ bool HTTPReader::dataRemaining(void) const
 
 // Process some newly read raw data - Caller holds mutex
 void HTTPReader::processData(const unsigned char* data, unsigned int length)
-	throw(ReadError)
 {
 	// Append data to parse buffer
 	m_buff.append(data, length);
@@ -266,7 +265,7 @@ void HTTPReader::processData(const unsigned char* data, unsigned int length)
 
 
 // Check a read message's HTTP response code
-void HTTPReader::checkMsgResponseCode(HTTPResponseMsg* msg) throw(ReadError)
+void HTTPReader::checkMsgResponseCode(HTTPResponseMsg* msg)
 {
 	bool ok = false;
 	unsigned short respCode = msg->getResponseCode();

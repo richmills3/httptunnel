@@ -60,13 +60,13 @@ DummyRawConnection::~DummyRawConnection()
 
 
 // Dummy reading
-void DummyRawConnection::read(void) throw(CommsError)
+void DummyRawConnection::read(void)
 {
 	// Do nothing
 }
 
 // Dummy writing
-void DummyRawConnection::write(MsgParms* parms) throw(CommsError)
+void DummyRawConnection::write(MsgParms* parms)
 {
 	// Do nothing
 }

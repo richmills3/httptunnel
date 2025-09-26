@@ -63,7 +63,7 @@ NTLM::~NTLM()
 
 // Create next NTLM message
 bool NTLM::createNextMsg(RawBuff& buff, const std::string& user, const std::string& domain,
-	const std::string& passwd) throw(AuthProcessingError)
+	const std::string& passwd)
 {
 	DPRINTV("NTLM::createNextMsg()");
 
@@ -102,7 +102,7 @@ bool NTLM::createNextMsg(RawBuff& buff, const std::string& user, const std::stri
 
 
 // Parse received NTLM message
-void NTLM::parseRecvdMsg(const std::string& msg) throw(AuthProcessingError)
+void NTLM::parseRecvdMsg(const std::string& msg)
 {
 	DPRINTV("NTLM::parseRecvdMsg()");
 
@@ -214,7 +214,7 @@ void NTLM::reset(void)
 
 
 // Create NTLM negotiate message
-void NTLM::createNegotiateMsg(RawBuff& buff, const std::string& domain) throw(AuthProcessingError)
+void NTLM::createNegotiateMsg(RawBuff& buff, const std::string& domain)
 {
 	DPRINTV("NTLM::createNegotiateMsg()");
 
@@ -249,7 +249,7 @@ void NTLM::createNegotiateMsg(RawBuff& buff, const std::string& domain) throw(Au
 
 // Create NTLM auth message
 void NTLM::createAuthMsg(RawBuff& buff, const std::string& user, const std::string& domain,
-	const std::string& passwd) throw(AuthProcessingError)
+	const std::string& passwd)
 {
 	DPRINTV("NTLM::createAuthMsg()");
 
@@ -474,7 +474,7 @@ void NTLM::createNTLMClientNonce(unsigned char* nonce)
 
 
 // Encode a value as a little-endian unsigned short
-RawBuff NTLM::encShort(unsigned int val) const throw(MemoryError)
+RawBuff NTLM::encShort(unsigned int val) const
 {
 	RawBuff ushort;
 
@@ -488,7 +488,7 @@ RawBuff NTLM::encShort(unsigned int val) const throw(MemoryError)
 }
 
 // Encode a value as a little-endian unsigned long
-RawBuff NTLM::encLong(unsigned int val) const throw(MemoryError)
+RawBuff NTLM::encLong(unsigned int val) const
 {
 	RawBuff ulong;
 
@@ -506,7 +506,7 @@ RawBuff NTLM::encLong(unsigned int val) const throw(MemoryError)
 }
 
 // Encode a string as unicode
-RawBuff NTLM::encUnicode(std::string str) const throw(MemoryError)
+RawBuff NTLM::encUnicode(std::string str) const
 {
 	RawBuff ucode;
 
@@ -520,7 +520,7 @@ RawBuff NTLM::encUnicode(std::string str) const throw(MemoryError)
 }
 
 // Encode a string as OEM
-RawBuff NTLM::encOem(std::string str) const throw(MemoryError)
+RawBuff NTLM::encOem(std::string str) const
 {
 	RawBuff oem;
 
@@ -535,7 +535,6 @@ RawBuff NTLM::encOem(std::string str) const throw(MemoryError)
 
 // Append to a buffer in security buffer format
 void NTLM::encSecBuff(const RawBuff& data, RawBuff& buff, unsigned int constLen)
-	throw(MemoryError)
 {
 	// Append data to data block
 	unsigned int dataLen = data.getLength();
@@ -555,7 +554,7 @@ void NTLM::encSecBuff(const RawBuff& data, RawBuff& buff, unsigned int constLen)
 
 
 // Decode a little-endian unsigned short
-unsigned int NTLM::decShort(RawBuff& buff) const throw(AuthProcessingError)
+unsigned int NTLM::decShort(RawBuff& buff) const
 {
 	unsigned int val = 0;
 
@@ -578,7 +577,7 @@ unsigned int NTLM::decShort(RawBuff& buff) const throw(AuthProcessingError)
 }
 
 // Decode a little-endian unsigned long
-unsigned int NTLM::decLong(RawBuff& buff) const throw(AuthProcessingError)
+unsigned int NTLM::decLong(RawBuff& buff) const
 {
 	unsigned int val = 0;
 
@@ -604,7 +603,6 @@ unsigned int NTLM::decLong(RawBuff& buff) const throw(AuthProcessingError)
 
 // Decode a unicode string
 std::string NTLM::decUnicode(RawBuff& buff, unsigned int len) const
-	throw(AuthProcessingError)
 {
 	std::stringstream val;
 
@@ -634,7 +632,7 @@ std::string NTLM::decUnicode(RawBuff& buff, unsigned int len) const
 }
 
 // Decode a unicode string from a security buffer
-std::string NTLM::decUnicode(const SecurityBuff& buff) const throw(AuthProcessingError)
+std::string NTLM::decUnicode(const SecurityBuff& buff) const
 {
 	RawBuff rawBuff = buff.getData();
 	return decUnicode(rawBuff, rawBuff.getLength());
@@ -642,7 +640,6 @@ std::string NTLM::decUnicode(const SecurityBuff& buff) const throw(AuthProcessin
 
 // Decode an OEM string
 std::string NTLM::decOem(RawBuff& buff, unsigned int len) const
-	throw(AuthProcessingError)
 {
 	std::stringstream val;
 
@@ -665,7 +662,7 @@ std::string NTLM::decOem(RawBuff& buff, unsigned int len) const
 }
 
 // Decode an OEM string from a security buffer
-std::string NTLM::decOem(const SecurityBuff& buff) const throw(AuthProcessingError)
+std::string NTLM::decOem(const SecurityBuff& buff) const
 {
 	RawBuff rawBuff = buff.getData();
 	return decOem(rawBuff, rawBuff.getLength());
@@ -673,7 +670,6 @@ std::string NTLM::decOem(const SecurityBuff& buff) const throw(AuthProcessingErr
 
 // Decode a security buffer
 SecurityBuff NTLM::decSecBuff(RawBuff& buff, const RawBuff& origMsg) const
-	throw(AuthProcessingError)
 {
 	unsigned int dataLen = 0;
 	unsigned int buffLen = 0;

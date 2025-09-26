@@ -54,13 +54,13 @@ public:
 	/***********/
 
 	// Process and write some message data to our socket
-	virtual void write(MsgParms* parms) throw(CommsError);
+	virtual void write(MsgParms* parms);
 
 	// Write some out-of-band data
-	void writeOutOfBand(RawBuff& outOfBand) throw(CommsError);
+	void writeOutOfBand(RawBuff& outOfBand);
 
 	// Try to flush all buffered data
-	bool flush(bool retry) throw(CommsError);
+	bool flush(bool retry);
 
 	// Accessors
 	virtual bool dataRemaining(void) const;
@@ -81,7 +81,7 @@ protected:
 	/***********/
 
 	// Attempt to process some data to send out
-	virtual void processData(MsgParms* parms, RawBuff& out) throw(WriteError) = 0;
+	virtual void processData(MsgParms* parms, RawBuff& out) = 0;
 
 	#ifdef DEBUG_LOG_DATA
 	// Log some newly written data
@@ -107,7 +107,7 @@ private:
 	/***********/
 
 	// Write processed raw data to our socket
-	void rawWrite(void) throw(WriteError);
+	void rawWrite(void);
 
 
 	/********/

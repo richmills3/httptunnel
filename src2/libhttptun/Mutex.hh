@@ -32,12 +32,12 @@ namespace HTTPTunnel {
 class Mutex {
 public:
 	// Construction/destruction
-	Mutex() throw(MutexError);
+	Mutex();
 	~Mutex();
 
 	// Mutex management
-	void lock(void) throw(MutexError);
-	void unlock(void) throw(MutexError);
+	void lock(void);
+	void unlock(void);
 
 	// Accessors
 	pthread_mutex_t* getMtx(void);

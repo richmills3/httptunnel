@@ -48,8 +48,8 @@ public:
 	/**********************************/
 
 	// Get/Release singleton instance
-	static HTTPTunneler* Get(void) throw(TunnelError);
-	static void Release(void) throw(TunnelError);
+	static HTTPTunneler* Get(void);
+	static void Release(void);
 
 	// Set name to use when logging
 	static void SetName(std::string name);
@@ -64,8 +64,8 @@ public:
 	/*******************************/
 
 	// Start/Stop the background HTTP tunnelling
-	void Start(void) throw(TunnelError);
-	void Stop(void) throw(TunnelError);
+	void Start(void);
+	void Stop(void);
 
 
 	/*********************************/
@@ -73,22 +73,22 @@ public:
 	/*********************************/
 
 	// Configure from a file
-	void ConfigureFromFile(std::string fileName) throw(TunnelError);
-	void ReconfigureFromFile(std::string fileName) throw(TunnelError);
+	void ConfigureFromFile(std::string fileName);
+	void ReconfigureFromFile(std::string fileName);
 
 	// Regenerate the named config file with defaults
-	void RegenerateCfgFile(std::string fileName) throw(TunnelError);
+	void RegenerateCfgFile(std::string fileName);
 
 	// Configure directly
-	void ConfigureGlobal(const GlobalConfigBlob& blob) throw(TunnelError);
-	TunnelerID ConfigureClientTunneler(const ClientConfigBlob& blob) throw(TunnelError);
-	TunnelerID ConfigureServerTunneler(const ServerConfigBlob& blob) throw(TunnelError);
+	void ConfigureGlobal(const GlobalConfigBlob& blob);
+	TunnelerID ConfigureClientTunneler(const ClientConfigBlob& blob);
+	TunnelerID ConfigureServerTunneler(const ServerConfigBlob& blob);
 
 	// Initiate a clean shutdown on a configured tunneler
-	void ShutdownTunneler(const TunnelerID& tid, bool block = false) throw(TunnelError);
+	void ShutdownTunneler(const TunnelerID& tid, bool block = false);
 
 	// Remove configured tunneler directly
-	void RemoveTunneler(const TunnelerID& tid) throw(TunnelError);
+	void RemoveTunneler(const TunnelerID& tid);
 
 
 	/********************************/
@@ -96,12 +96,10 @@ public:
 	/********************************/
 
 	// Launch a HTTP tunneling server socket
-	ServerSockTunHandle LaunchServerSocket(const SockTunServerConfigBlob& blob)
-		throw(TunnelError);
+	ServerSockTunHandle LaunchServerSocket(const SockTunServerConfigBlob& blob);
 
 	// Launch a HTTP tunneling client socket
-	ClientSockTunHandle LaunchClientSocket(const SockTunClientConfigBlob& blob)
-		throw(TunnelError);
+	ClientSockTunHandle LaunchClientSocket(const SockTunClientConfigBlob& blob);
 
 
 	/***********************************/
@@ -109,7 +107,7 @@ public:
 	/***********************************/
 
 	// Is the specified tunneler currently active?
-	bool IsTunnelerActive(const TunnelerID& tid) throw(TunnelError);
+	bool IsTunnelerActive(const TunnelerID& tid);
 
 
 private:
@@ -119,19 +117,19 @@ private:
 	/***********/
 
 	// Construction/destruction
-	HTTPTunneler() throw(TunnelError);
-	~HTTPTunneler() throw(TunnelError);
+	HTTPTunneler();
+	~HTTPTunneler();
 
 	// Perform one-off initialisation/shutdown
-	void initialise(void) throw(TunnelError);
-	void shutdown(void) throw(TunnelError);
+	void initialise(void);
+	void shutdown(void);
 
 	// PID file management
-	void createPIDFile(void) throw(TunnelError);
+	void createPIDFile(void);
 	void removePIDFile(void);
 
 	// Daemonise
-	void daemonise(void) throw(TunnelError);
+	void daemonise(void);
 
 	#ifdef DEBUG_LOG_DATA
 	// Open data debugging logs

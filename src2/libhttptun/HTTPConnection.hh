@@ -46,10 +46,10 @@ public:
 
 	// Let us know the result of a connection attempt
 	virtual void connectResult(ConnectResultEvent::ConnectResultType result,
-		Sock* sock) throw(CommsError);
+		Sock* sock);
 
 	// Poll the other end of this connection with an empty GET message
-	void poll(void) throw(CommsError);
+	void poll(void);
 
 	// Accessors
 	std::string getClientAddr(void) const;

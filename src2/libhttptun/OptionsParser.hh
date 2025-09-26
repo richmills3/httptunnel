@@ -44,13 +44,13 @@ public:
 	~OptionsParser();
 
 	// Parse the contents of a config file
-	void parseCfgFile(const char* name) throw(ConfigError);
+	void parseCfgFile(const char* name);
 
 	// Parse some config blob
-	void parseBlob(const ConfigBlob& blob) throw(ConfigError);
+	void parseBlob(const ConfigBlob& blob);
 
 	// Create default config file
-	void createDefaultConfigFile(const char* name) throw(ConfigError);
+	void createDefaultConfigFile(const char* name);
 
 
 private:
@@ -60,20 +60,18 @@ private:
 	/***********/
 
 	// Check and get numeric value
-	unsigned int getNumeric(const std::string& from, std::string err) const
-		throw(ConfigError);
+	unsigned int getNumeric(const std::string& from, std::string err) const;
 
 	// Check string formatting
 	bool isNumeric(const std::string& str) const;
 
 	// Parse section lines
-	void parseGlobal(std::string line) throw(ConfigError);
-	void parseClient(std::string line) throw(ConfigError);
-	void parseServer(std::string line) throw(ConfigError);
+	void parseGlobal(std::string line);
+	void parseClient(std::string line);
+	void parseServer(std::string line);
 
 	// Use parsed options for a section to create runtime config
-	void sectionFinished(bool global, bool client, bool server)
-		throw(ConfigError);
+	void sectionFinished(bool global, bool client, bool server);
 
 	// Check we have valid addresses
 	bool gotValidLocal(void) const;

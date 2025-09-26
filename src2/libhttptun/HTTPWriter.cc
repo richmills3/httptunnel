@@ -89,7 +89,7 @@ HTTPWriter::~HTTPWriter()
 
 
 // Attempt to process some data to send out
-void HTTPWriter::processData(MsgParms* parms, RawBuff& out) throw(WriteError)
+void HTTPWriter::processData(MsgParms* parms, RawBuff& out)
 {
 	#ifdef DEBUG_LOG_DATA
 	// Log data
@@ -116,7 +116,7 @@ void HTTPWriter::processData(MsgParms* parms, RawBuff& out) throw(WriteError)
 
 
 // Construct appropriate HTTP message to encapsulate some data
-HTTPMsg* HTTPWriter::createMsg(HTTPMsgParms* parms) throw(WriteError)
+HTTPMsg* HTTPWriter::createMsg(HTTPMsgParms* parms)
 {
 	// Construct HTTP message of appropriate type containing our pending data
 	HTTPMsg* msg = 0;

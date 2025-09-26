@@ -59,8 +59,7 @@ protected:
 	virtual std::string getStartLine(void) const;
 
 	// Attempt to parse headers from a raw byte-stream
-	virtual void parseHdrs(RawBuff& data, bool& eoh, std::string& hdrline)
-		throw(HTTPMsgParsingError);
+	virtual void parseHdrs(RawBuff& data, bool& eoh, std::string& hdrline);
 
 	// Get URL to include in request
 	virtual std::string getRequestURI(void) const;

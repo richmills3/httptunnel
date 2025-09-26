@@ -42,7 +42,7 @@ public:
 
 	// Prepare for a connect attempt to be made to the server
 	virtual void connectAttempt(const IPAddr& addr, Enums::Protocol prot,
-		bool ssl) throw(ConnectError);
+		bool ssl);
 
 
 protected:

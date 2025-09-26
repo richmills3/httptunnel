@@ -106,7 +106,7 @@ void SOCKSConnection::setTunnelID(const TunnelID& tid)
 }
 
 // Notification that the tunnel we carry has been established
-void SOCKSConnection::tunnelConnected(bool tunOk) throw(CommsError)
+void SOCKSConnection::tunnelConnected(bool tunOk)
 {
 	MutexVar mv(m_connMtx);
 	SOCKSReader* reader = dynamic_cast<SOCKSReader*>(m_reader);

@@ -58,7 +58,7 @@ extern GlobalConfig* g_pConfig;
 
 
 // Construction/destruction
-ServerTunneler::ServerTunneler(Server* server) throw(TunnelError)
+ServerTunneler::ServerTunneler(Server* server)
 : Tunneler(server), m_tunParms(), m_tcpSockTunServer(0), m_udpSockTunServer(0)
 {
 	DPRINTV("ServerTunneler::ServerTunneler()");
@@ -131,7 +131,7 @@ ServerTunnelParms ServerTunneler::getTunParms(const TunnelerID& tunnelerID)
 
 // Notification of a new socket connection
 void ServerTunneler::newConnectionArrived(Sock* insock)
-	throw(CommsError)
+
 {
 	DPRINTI("ServerTunneler::newConnectionArrived()");
 
@@ -240,7 +240,7 @@ void ServerTunneler::unviableTunnel(const TunnelID& tid)
 
 // Notification of new raw data arrival
 void ServerTunneler::rawDataArrived(unsigned int connID, const TunnelID& tid,
-	const RawBuff& raw) throw(LookupManagementError)
+	const RawBuff& raw)
 {
 	#ifdef DEBUG_TUN
 	std::stringstream nfo;
@@ -285,7 +285,6 @@ void ServerTunneler::checkAckReceived(void)
 
 // Notification of new HTTP message arrival
 void ServerTunneler::messageArrived(unsigned int connID, HTTPMsg* msg)
-	throw(LookupManagementError)
 {
 	// Base class
 	Tunneler::messageArrived(connID, msg);

@@ -41,7 +41,7 @@ extern GlobalConfig* g_pConfig;
 
 
 // Construction/destruction
-FileServerAuthenticator::FileServerAuthenticator() throw(AuthError)
+FileServerAuthenticator::FileServerAuthenticator()
 : ServerAuthenticator()
 {
 	DPRINTV("FileServerAuthenticator::FileServerAuthenticator()");

@@ -30,7 +30,7 @@
 namespace HTTPTunnel {
 
 // Construction/destruction
-ConditionVar::ConditionVar() throw(ConditionVarError)
+ConditionVar::ConditionVar()
 {
    #ifdef DEBUG_THREADS
    std::cerr << "ConditionVar::ConditionVar()" << std::endl;
@@ -40,7 +40,7 @@ ConditionVar::ConditionVar() throw(ConditionVarError)
       throw ConditionVarError("pthread_cond_init() failed");
 }
 
-ConditionVar::~ConditionVar() throw(ConditionVarError)
+ConditionVar::~ConditionVar()
 {
    #ifdef DEBUG_THREADS
    std::cerr << "ConditionVar::~ConditionVar()" << std::endl;
@@ -52,7 +52,7 @@ ConditionVar::~ConditionVar() throw(ConditionVarError)
 
 
 // Wait on an already locked mutex
-void ConditionVar::wait(MutexVar& mv) throw(ConditionVarError)
+void ConditionVar::wait(MutexVar& mv)
 {
    #ifdef DEBUG_THREADS
    std::cerr << "Entering ConditionVar::wait()" << std::endl;
@@ -70,7 +70,6 @@ void ConditionVar::wait(MutexVar& mv) throw(ConditionVarError)
 
 // Timed wait on an already locked mutex
 void ConditionVar::timedwait(MutexVar& mv, const struct timeval& tm)
-	throw(ConditionVarError)
 {
 	#ifdef DEBUG_THREADS
 	std::cerr << "Entering ConditionVar::timedwait()" << std::endl;
@@ -93,7 +92,7 @@ void ConditionVar::timedwait(MutexVar& mv, const struct timeval& tm)
 }
 
 // Signal a waiting thread
-void ConditionVar::signal(void) throw(ConditionVarError)
+void ConditionVar::signal(void)
 {
    #ifdef DEBUG_THREADS
    std::cerr << "ConditionVar::signal()" << std::endl;
@@ -104,7 +103,7 @@ void ConditionVar::signal(void) throw(ConditionVarError)
 }
 
 // Signal all waiting threads
-void ConditionVar::broadcast(void) throw(ConditionVarError)
+void ConditionVar::broadcast(void)
 {
    #ifdef DEBUG_THREADS
    std::cerr << "ConditionVar::broadcast()" << std::endl;

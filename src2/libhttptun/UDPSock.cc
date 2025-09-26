@@ -42,12 +42,12 @@ extern Logger* g_pLogger;
 
 
 // Construction/destruction
-UDPSock::UDPSock(bool blocking) throw(SockError)
+UDPSock::UDPSock(bool blocking)
 : Sock(blocking), m_sockAddr(), m_sockAddrLen(0), m_ownSocket(true)
 {
 }
 
-UDPSock::UDPSock(int fd, socklen_t sockAddrLen, std::string cliAddr) throw(SockError)
+UDPSock::UDPSock(int fd, socklen_t sockAddrLen, std::string cliAddr)
 : Sock(fd, cliAddr), m_sockAddr(), m_sockAddrLen(sockAddrLen),
   m_ownSocket(false)
 {
@@ -80,7 +80,7 @@ UDPSock::~UDPSock()
 
 
 // Wait for a new incoming UDP connection
-void UDPSock::newConnection(Tunneler* tunneler) throw(SockError)
+void UDPSock::newConnection(Tunneler* tunneler)
 {
 	MutexVar mv(m_mtx);
 
@@ -105,14 +105,14 @@ void UDPSock::newConnection(Tunneler* tunneler) throw(SockError)
 
 
 // Set socket listening
-void UDPSock::listen(void) throw(SockError)
+void UDPSock::listen(void)
 {
 	// Do nothing for UDP
 }
 
 
 // Wait for a new incoming connection
-Sock* UDPSock::accept(void) throw(SockError)
+Sock* UDPSock::accept(void)
 {
 	// Return connected UDP socket
 	return new UDPSock(m_fd, m_sockAddrLen, "Unknown");
@@ -120,7 +120,7 @@ Sock* UDPSock::accept(void) throw(SockError)
 
 
 // Establish connection out
-void UDPSock::connect(IPAddr& ipaddr) throw(SockError, CommsError)
+void UDPSock::connect(IPAddr& ipaddr)
 {
 	// Create underlying socket
 	createSockFD(ipaddr, SOCK_DGRAM);
@@ -153,7 +153,6 @@ void UDPSock::connect(IPAddr& ipaddr) throw(SockError, CommsError)
 
 // Read from socket
 int UDPSock::read(unsigned char* buff, size_t buffSize)
-	throw(SockError, CommsError)
 {
 	MutexVar mv(m_mtx);
 
@@ -176,7 +175,6 @@ again:
 
 // Write to socket
 int UDPSock::write(const unsigned char* buff, size_t buffSize)
-	throw(SockError, CommsError)
 {
 	MutexVar mv(m_mtx);
 
@@ -196,7 +194,6 @@ again:
 
 // Get the result of a non-blocking connect attempt
 void UDPSock::getConnectResult(bool& resultAvailable, bool& connected)
-	throw(SockError)
 {
 	// Do nothing for UDP
 	resultAvailable = connected = true;
@@ -204,7 +201,7 @@ void UDPSock::getConnectResult(bool& resultAvailable, bool& connected)
 
 
 // Bind socket to an address
-void UDPSock::bind(IPAddr& ipaddr) throw(SockError)
+void UDPSock::bind(IPAddr& ipaddr)
 {
 	// Create underlying socket
 	createSockFD(ipaddr, SOCK_DGRAM);

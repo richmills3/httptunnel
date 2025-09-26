@@ -40,7 +40,7 @@ extern Logger* g_pLogger;
 
 
 // Construction/destruction
-ClientAuthenticator::ClientAuthenticator() throw(AuthError)
+ClientAuthenticator::ClientAuthenticator()
 : Authenticator()
 {
 	DPRINTV("ClientAuthenticator::ClientAuthenticator()");

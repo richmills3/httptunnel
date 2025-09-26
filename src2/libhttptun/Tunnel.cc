@@ -1126,7 +1126,6 @@ bool Tunnel::canBeShutdown(void)
 
 // Create complete HTTP msg parameters for sending down tunnel - Caller hold mutex
 HTTPMsgParms* Tunnel::makeTunnelMsg(const HTTPMsgParms* recvd, bool retry)
-	throw(MemoryError)
 {
 	// Get maximum payload size
 	bool useHeader = m_tunCfg->getUseHeaders();
@@ -1205,7 +1204,6 @@ HTTPMsgParms* Tunnel::makeTunnelMsg(const HTTPMsgParms* recvd, bool retry)
 
 // Create payload for tunneled msg to send to the destination - Caller holds mutex
 void Tunnel::makeTunnelPayload(RawBuff& data, bool& split, unsigned int max)
-	throw(MemoryError)
 {
 	split = false;
 
@@ -1433,7 +1431,7 @@ void Tunnel::checkUnackedMgmtMsgs(void)
 }
 
 // Resend all flagged unacknowledged msgs - Caller holds mutex
-bool Tunnel::resendUnackedMsgs(Connection* conn) throw(ResendError)
+bool Tunnel::resendUnackedMsgs(Connection* conn)
 {
 	bool resentMsg = false;
 
@@ -1713,7 +1711,7 @@ void Tunnel::sentTunnelPayload(HTTPMsgParms* parms)
 
 
 // Create raw data for sending to the destination - Caller hold mutex
-Payload* Tunnel::makeRawPayload(void) throw(MemoryError)
+Payload* Tunnel::makeRawPayload(void)
 {
 	Payload* raw = 0;
 
@@ -2036,7 +2034,6 @@ bool Tunnel::oldConnection(Connection* conn)
 
 // Send a tunnel msg with the given paramaters - Caller holds mutex
 void Tunnel::sendTunnelMsgWithParms(HTTPConnection* conn, HTTPMsgParms* parms)
-	throw(TunnelError)
 {
 	bool sentOk = false;
 

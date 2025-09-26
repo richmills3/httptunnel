@@ -81,10 +81,10 @@ protected:
 
 	// Process some newly read HTTP data
 	virtual void processData(const unsigned char* data, unsigned int length)
-		throw(ReadError);
+;
 
 	// Check a read message's HTTP response code
-	void checkMsgResponseCode(HTTPResponseMsg* msg) throw(ReadError);
+	void checkMsgResponseCode(HTTPResponseMsg* msg);
 
 	// Deal with an error in HTTP msg processing
 	bool msgError(unsigned int inc);

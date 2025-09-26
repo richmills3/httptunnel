@@ -27,14 +27,14 @@
 namespace HTTPTunnel {
 
 // Construction/destruction
-MutexVar::MutexVar(Mutex& mtx) throw(MutexError)
+MutexVar::MutexVar(Mutex& mtx)
 : m_mtx(mtx), m_locked(false)
 {
 	// Created locked
 	lock();
 }
 
-MutexVar::~MutexVar() throw(MutexError)
+MutexVar::~MutexVar()
 {
 	// Unlock on deletion
 	unlock();
@@ -42,14 +42,14 @@ MutexVar::~MutexVar() throw(MutexError)
 
 
 // Lock mutex
-void MutexVar::lock(void) throw(MutexError)
+void MutexVar::lock(void)
 {
 	m_mtx.lock();
 	m_locked = true;
 }
 
 // Unlock mutex
-void MutexVar::unlock(void) throw(MutexError)
+void MutexVar::unlock(void)
 {
 	if(m_locked) {
 		m_mtx.unlock();

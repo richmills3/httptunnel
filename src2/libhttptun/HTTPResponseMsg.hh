@@ -41,7 +41,7 @@ public:
 	virtual ~HTTPResponseMsg();
 
 	// Construction from a raw read data stream
-	HTTPResponseMsg(RawBuff& readdata) throw(HTTPMsgParsingError);
+	HTTPResponseMsg(RawBuff& readdata);
 
 	// Assignment
 	HTTPResponseMsg& operator=(const HTTPResponseMsg& that);
@@ -65,14 +65,13 @@ protected:
 	/***********/
 
 	// Parse and extract any message content
-	virtual void extractContent(RawBuff& readdata) throw(ParsingError);
+	virtual void extractContent(RawBuff& readdata);
 
 	// Get start line string
 	virtual std::string getStartLine(void) const;
 
 	// Attempt to parse headers from a raw byte-stream
-	virtual void parseHdrs(RawBuff& data, bool& eoh, std::string& hdrline)
-		throw(HTTPMsgParsingError);
+	virtual void parseHdrs(RawBuff& data, bool& eoh, std::string& hdrline);
 
 
 	/********/

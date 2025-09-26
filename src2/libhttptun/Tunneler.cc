@@ -70,7 +70,7 @@ extern GlobalConfig* g_pConfig;
 
 
 // Construction/destruction
-Tunneler::Tunneler(Server* server) throw(TunnelError)
+Tunneler::Tunneler(Server* server)
 : EventReceiver(), m_server(server), m_tunnels(), m_tunnelsMtx(), m_closingTunnels(),
   m_closingTunnelsMtx(), m_connections(), m_connectionsMtx(), m_closingConnections(),
   m_closingConnectionsMtx(), m_connectionMgr(0), m_lastTunParmsCheckTime(Time::now())
@@ -148,7 +148,6 @@ Server* Tunneler::getServerMutable(void)
 
 // Get owning server configuration
 const ClientSideConfig* Tunneler::getClientSideConfig(void) const
-	throw(ConfigError)
 {
 	// Get basic config and cast it
 	const ClientSideConfig* cfg = dynamic_cast<const ClientSideConfig*>
@@ -161,7 +160,6 @@ const ClientSideConfig* Tunneler::getClientSideConfig(void) const
 }
 
 ClientSideConfig* Tunneler::getClientSideConfigMutable(void)
-	throw(ConfigError)
 {
 	// Get basic config and cast it
 	ClientSideConfig* cfg = dynamic_cast<ClientSideConfig*>
@@ -174,7 +172,6 @@ ClientSideConfig* Tunneler::getClientSideConfigMutable(void)
 }
 
 const ServerSideConfig* Tunneler::getServerSideConfig(void) const
-	throw(ConfigError)
 {
 	// Get basic config and cast it
 	const ServerSideConfig* cfg = dynamic_cast<const ServerSideConfig*>
@@ -187,7 +184,6 @@ const ServerSideConfig* Tunneler::getServerSideConfig(void) const
 }
 
 ServerSideConfig* Tunneler::getServerSideConfigMutable(void)
-	throw(ConfigError)
 {
 	// Get basic config and cast it
 	ServerSideConfig* cfg = dynamic_cast<ServerSideConfig*>
@@ -389,7 +385,6 @@ void Tunneler::scheduleConnectionError(unsigned int connID, Tunnel::TunnelErrorT
 
 // Notification of new HTTP message arrival
 void Tunneler::messageArrived(unsigned int connID, HTTPMsg* msg)
-	throw(LookupManagementError)
 {
 	#ifdef DEBUG_HTTP_MSG_LOSS
 	// Random HTTP msg loss
@@ -432,7 +427,7 @@ void Tunneler::newTunnelParms(TunnelParms* parms, const TunnelerID& tid)
 
 
 // Notification of a new UDP 'connection'
-void Tunneler::newUDPConnectionArrived(Sock* insock) throw(CommsError)
+void Tunneler::newUDPConnectionArrived(Sock* insock)
 {
 	DPRINTI("Tunneler::newUDPConnectionArrived()");
 
@@ -1063,7 +1058,6 @@ void Tunneler::connectionClosing(std::vector<Connection*>::iterator& cit)
 
 // Locate a managed connection with some ID - Caller holds Mutex
 std::vector<Connection*>::iterator Tunneler::getConnection(unsigned int id)
-	throw(LookupManagementError)
 {
 	// Find connection in managed list
 	std::vector<Connection*>::iterator first = m_connections.begin();
@@ -1100,7 +1094,7 @@ std::vector<Connection*>::iterator Tunneler::getConnection(unsigned int id)
 
 
 // Destroy a managed tunnel - Caller holds tunnels mutex
-void Tunneler::destroyTunnel(Tunnel* tun) throw(LookupManagementError)
+void Tunneler::destroyTunnel(Tunnel* tun)
 {
 	if(tun) {
 		// Get tunnel ID
@@ -1150,7 +1144,7 @@ void Tunneler::destroyTunnel(Tunnel* tun) throw(LookupManagementError)
 
 
 // Tag a tunnel as closing - Caller holds tunnels mutex
-void Tunneler::tunnelClosing(Tunnel* tun) throw(LookupManagementError)
+void Tunneler::tunnelClosing(Tunnel* tun)
 {
 	if(tun) {
 		DPRINTV("Tunneler::tunnelClosing() - " + tun->getTidStr());

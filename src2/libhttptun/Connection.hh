@@ -122,19 +122,19 @@ public:
 
 	// Prepare for a connect attempt to be made to the server
 	virtual void connectAttempt(const IPAddr& addr, Enums::Protocol prot,
-		bool ssl) throw(ConnectError);
+		bool ssl);
 
 	// Let us know the result of a connection attempt
 	virtual void connectResult(ConnectResultEvent::ConnectResultType result,
-		Sock* sock) throw(CommsError);
+		Sock* sock);
 
 	// Attempt to read/write on our connected socket
-	virtual void read(void) throw(CommsError);
-	virtual void write(MsgParms* parms) throw(CommsError);
-	virtual void flush(bool retry) throw(CommsError);
+	virtual void read(void);
+	virtual void write(MsgParms* parms);
+	virtual void flush(bool retry);
 
 	// Send some special out-of-band data
-	void writeOutOfBand(RawBuff& outOfBand) throw(CommsError);
+	void writeOutOfBand(RawBuff& outOfBand);
 
 	// Add/remove tunnel from list of carried tunnels
 	void addCarriedTunnel(Tunnel* tun);
@@ -145,7 +145,7 @@ public:
 	void tellTunnelsAboutConnect(void);
 
 	// Determine whether this connection can currently be shutdown cleanly
-	bool canBeShutdown(void) throw(CommsError);
+	bool canBeShutdown(void);
 
 
 protected:

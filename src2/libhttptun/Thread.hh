@@ -39,7 +39,7 @@ class MutexVar;
 class Thread {
 public:
 	// Construction/destruction
-	Thread(ThreadManager* manager, Callback& cbf) throw(ThreadError);
+	Thread(ThreadManager* manager, Callback& cbf);
 	~Thread();
 
 	// Operations

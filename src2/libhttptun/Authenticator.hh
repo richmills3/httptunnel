@@ -40,7 +40,7 @@ class ServerAuthSettings;
 class Authenticator {
 public:
 	// Construction/destruction
-	Authenticator() throw(AuthError);
+	Authenticator();
 	virtual ~Authenticator();
 
 

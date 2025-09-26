@@ -45,7 +45,7 @@ class Sock;
 class ClientTunneler : public Tunneler {
 public:
    // Construction/destruction
-   ClientTunneler(Server* server) throw(TunnelError);
+   ClientTunneler(Server* server);
    virtual ~ClientTunneler();
 
 
@@ -57,7 +57,7 @@ public:
 	ClientTunnelParms getTunParms(void);
 
 	// Get socket descriptor for client socket tunnel
-	Sock* getSockTunSock(void) throw(TunnelError);
+	Sock* getSockTunSock(void);
 
 
 	/************/
@@ -73,24 +73,24 @@ public:
 	/**********/
 
 	// Notification of a new socket connection
-	virtual void newConnectionArrived(Sock* insock) throw(CommsError);
+	virtual void newConnectionArrived(Sock* insock);
 
 	// Notification that a tunnel has insufficient left/right connections to be viable
 	virtual void unviableTunnel(const TunnelID& tid);
 
 	// Notification of new tunneled/raw data arrival
 	virtual void rawDataArrived(unsigned int connID, const TunnelID& tid,
-		const RawBuff& raw) throw(LookupManagementError);
+		const RawBuff& raw);
 
 	// Notification of a new UDP 'connection'
-	virtual void newUDPConnectionArrived(Sock* insock) throw(CommsError);
+	virtual void newUDPConnectionArrived(Sock* insock);
 
 	// Check we have received an ack for some sent message
 	virtual void checkAckReceived(void);
 
 	// Notification of new HTTP message arrival
 	virtual void messageArrived(unsigned int connID, HTTPMsg* msg)
-		throw(LookupManagementError);
+		;
 
 	// Notification of some new default tunnel parameters
 	virtual void newTunnelParms(TunnelParms* parms, const TunnelerID& tid);
@@ -171,7 +171,7 @@ private:
 	// Setup config for required proxy/server authentication
 	void setupProxyServerAuthConfig(const std::map<std::string,
 		std::vector<std::string> >& authDetails, AuthSettings* settings,
-		unsigned int connID, std::string tidStr) throw(AuthProcessingError);
+		unsigned int connID, std::string tidStr);
 
 	// Handle a msg response error
 	void responseError(unsigned int connID, const HTTPResponseMsg* respMsg,

@@ -70,14 +70,13 @@ protected:
 	/***********/
 
 	// Parse and extract any message content
-	virtual void extractContent(RawBuff& readdata) throw(ParsingError) = 0;
+	virtual void extractContent(RawBuff& readdata) = 0;
 
 	// Get start line string
 	virtual std::string getStartLine(void) const = 0;
 
 	// Attempt to parse headers from a raw byte-stream
-	virtual void parseHdrs(RawBuff& data, bool& eoh, std::string& hdrline)
-		throw(HTTPMsgParsingError);
+	virtual void parseHdrs(RawBuff& data, bool& eoh, std::string& hdrline);
 
 	// Find the next newline in some raw data
 	bool findNewLine(RawBuff& buff, const unsigned char*& start,

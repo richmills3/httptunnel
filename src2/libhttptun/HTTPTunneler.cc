@@ -90,7 +90,7 @@ std::string HTTPTunneler::c_name = "libhttptun";
 /**********************************/
 
 // Get singleton instance
-HTTPTunneler* HTTPTunneler::Get(void) throw(TunnelError)
+HTTPTunneler* HTTPTunneler::Get(void)
 {
 	// Lock
 	MutexVar mv(c_mtx);
@@ -106,7 +106,7 @@ HTTPTunneler* HTTPTunneler::Get(void) throw(TunnelError)
 
 
 // Release singleton instance
-void HTTPTunneler::Release(void) throw(TunnelError)
+void HTTPTunneler::Release(void)
 {
 	// Lock
 	MutexVar mv(c_mtx);
@@ -159,7 +159,7 @@ std::string HTTPTunneler::GetLibBuildName(void)
 /*******************************/
 
 // Start the HTTP tunnelling in the background
-void HTTPTunneler::Start(void) throw(TunnelError)
+void HTTPTunneler::Start(void)
 {
 	// Take lock
 	MutexVar mv(m_mtx);
@@ -194,7 +194,7 @@ void HTTPTunneler::Start(void) throw(TunnelError)
 
 
 // Stop the HTTP tunnelling
-void HTTPTunneler::Stop(void) throw(TunnelError)
+void HTTPTunneler::Stop(void)
 {
 	// Take lock
 	MutexVar mv(m_mtx);
@@ -218,7 +218,7 @@ void HTTPTunneler::Stop(void) throw(TunnelError)
 /*********************************/
 
 // Configure from a file
-void HTTPTunneler::ConfigureFromFile(std::string fileName) throw(TunnelError)
+void HTTPTunneler::ConfigureFromFile(std::string fileName)
 {
 	// Take lock
 	MutexVar mv(m_mtx);
@@ -234,7 +234,7 @@ void HTTPTunneler::ConfigureFromFile(std::string fileName) throw(TunnelError)
 }
 
 // Reconfigure from a file
-void HTTPTunneler::ReconfigureFromFile(std::string fileName) throw(TunnelError)
+void HTTPTunneler::ReconfigureFromFile(std::string fileName)
 {
 	// Take lock
 	MutexVar mv(m_mtx);
@@ -247,7 +247,7 @@ void HTTPTunneler::ReconfigureFromFile(std::string fileName) throw(TunnelError)
 
 
 // Regenerate the named config file with defaults
-void HTTPTunneler::RegenerateCfgFile(std::string fileName) throw(TunnelError)
+void HTTPTunneler::RegenerateCfgFile(std::string fileName)
 {
 	// Take lock
 	MutexVar mv(m_mtx);
@@ -259,7 +259,7 @@ void HTTPTunneler::RegenerateCfgFile(std::string fileName) throw(TunnelError)
 
 
 // Directly configure global settings
-void HTTPTunneler::ConfigureGlobal(const GlobalConfigBlob& blob) throw(TunnelError)
+void HTTPTunneler::ConfigureGlobal(const GlobalConfigBlob& blob)
 {
 	// Take lock
 	MutexVar mv(m_mtx);
@@ -272,7 +272,6 @@ void HTTPTunneler::ConfigureGlobal(const GlobalConfigBlob& blob) throw(TunnelErr
 
 // Directly configure a client side tunneler
 TunnelerID HTTPTunneler::ConfigureClientTunneler(const ClientConfigBlob& blob)
-	throw(TunnelError)
 {
 	// Take lock
 	MutexVar mv(m_mtx);
@@ -295,7 +294,6 @@ TunnelerID HTTPTunneler::ConfigureClientTunneler(const ClientConfigBlob& blob)
 
 // Directly configure a server side tunneler
 TunnelerID HTTPTunneler::ConfigureServerTunneler(const ServerConfigBlob& blob)
-	throw(TunnelError)
 {
 	// Take lock
 	MutexVar mv(m_mtx);
@@ -317,7 +315,7 @@ TunnelerID HTTPTunneler::ConfigureServerTunneler(const ServerConfigBlob& blob)
 
 
 // Initiate a clean shutdown on a configured tunneler
-void HTTPTunneler::ShutdownTunneler(const TunnelerID& tid, bool block) throw(TunnelError)
+void HTTPTunneler::ShutdownTunneler(const TunnelerID& tid, bool block)
 {
 	// Take lock
 	MutexVar mv(m_mtx);
@@ -338,7 +336,7 @@ void HTTPTunneler::ShutdownTunneler(const TunnelerID& tid, bool block) throw(Tun
 
 
 // Remove configured tunneler directly
-void HTTPTunneler::RemoveTunneler(const TunnelerID& tid) throw(TunnelError)
+void HTTPTunneler::RemoveTunneler(const TunnelerID& tid)
 {
 	// Take lock
 	MutexVar mv(m_mtx);
@@ -355,7 +353,6 @@ void HTTPTunneler::RemoveTunneler(const TunnelerID& tid) throw(TunnelError)
 
 // Launch a HTTP tunneling server socket
 ServerSockTunHandle HTTPTunneler::LaunchServerSocket(const SockTunServerConfigBlob& blob)
-	throw(TunnelError)
 {
 	// Configure server tunneler
 	TunnelerID tid = ConfigureServerTunneler(blob);
@@ -365,7 +362,6 @@ ServerSockTunHandle HTTPTunneler::LaunchServerSocket(const SockTunServerConfigBl
 
 // Launch a HTTP tunneling client socket
 ClientSockTunHandle HTTPTunneler::LaunchClientSocket(const SockTunClientConfigBlob& blob)
-	throw(TunnelError)
 {
 	// Configure client tunneler
 	TunnelerID tid = ConfigureClientTunneler(blob);
@@ -379,7 +375,7 @@ ClientSockTunHandle HTTPTunneler::LaunchClientSocket(const SockTunClientConfigBl
 
 
 // Is the specified tunneler currently active?
-bool HTTPTunneler::IsTunnelerActive(const TunnelerID& tid) throw(TunnelError)
+bool HTTPTunneler::IsTunnelerActive(const TunnelerID& tid)
 {
 	// Fetch stats for the specified tunneler
 	std::vector<TunnelStats> stats;
@@ -396,7 +392,7 @@ bool HTTPTunneler::IsTunnelerActive(const TunnelerID& tid) throw(TunnelError)
 
 
 // Construction
-HTTPTunneler::HTTPTunneler() throw(TunnelError)
+HTTPTunneler::HTTPTunneler()
 : m_mtx(), m_pidFileName(""), m_running(false), m_daemonised(false)
 {
 	// Perform initialisation
@@ -404,7 +400,7 @@ HTTPTunneler::HTTPTunneler() throw(TunnelError)
 }
 
 // Destruction
-HTTPTunneler::~HTTPTunneler() throw(TunnelError)
+HTTPTunneler::~HTTPTunneler() noexcept
 {
 	// Take lock
 	MutexVar mv(m_mtx);
@@ -418,7 +414,7 @@ HTTPTunneler::~HTTPTunneler() throw(TunnelError)
 
 
 // Perform one-off initialisation
-void HTTPTunneler::initialise(void) throw(TunnelError)
+void HTTPTunneler::initialise(void)
 {
 	// Construct logger
 	#ifdef DEBUG_TUN
@@ -444,7 +440,7 @@ void HTTPTunneler::initialise(void) throw(TunnelError)
 
 
 // Perform one-off shutdown
-void HTTPTunneler::shutdown(void) throw(TunnelError)
+void HTTPTunneler::shutdown(void)
 {
 	// Free globals
 	if(g_pConfig) {
@@ -470,7 +466,7 @@ void HTTPTunneler::shutdown(void) throw(TunnelError)
 
 
 // Create a new PID file if requried - Caller holds mutex
-void HTTPTunneler::createPIDFile(void) throw(TunnelError)
+void HTTPTunneler::createPIDFile(void)
 {
 	// Tidy up any old PID file first
 	removePIDFile();
@@ -509,7 +505,7 @@ void HTTPTunneler::removePIDFile(void)
 
 
 // Daemonise
-void HTTPTunneler::daemonise(void) throw(TunnelError)
+void HTTPTunneler::daemonise(void)
 {
 	// Don't daemonise more than once
 	if(!m_daemonised) {

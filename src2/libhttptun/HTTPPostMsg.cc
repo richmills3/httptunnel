@@ -75,7 +75,7 @@ HTTPPostMsg::~HTTPPostMsg()
 
 
 // Construction from a raw read data stream
-HTTPPostMsg::HTTPPostMsg(RawBuff& readdata) throw(HTTPMsgParsingError)
+HTTPPostMsg::HTTPPostMsg(RawBuff& readdata)
 : HTTPRequestMsg()
 {
 	/* Look for basic components of POST message header -
@@ -170,7 +170,7 @@ void HTTPPostMsg::output(RawBuff& dest)
 
 
 // Parse and extract any message content
-void HTTPPostMsg::extractContent(RawBuff& readdata) throw(ParsingError)
+void HTTPPostMsg::extractContent(RawBuff& readdata)
 {
 	DPRINTV("HTTPPostMsg::extractContent");
 
@@ -206,7 +206,6 @@ void HTTPPostMsg::extractContent(RawBuff& readdata) throw(ParsingError)
 
 // Attempt to parse headers from a raw byte-stream
 void HTTPPostMsg::parseHdrs(RawBuff& data, bool& eoh, std::string& hdrline)
-	throw(HTTPMsgParsingError)
 {
 	/* Look for any POST headers - everything else is handled elsehere */
 

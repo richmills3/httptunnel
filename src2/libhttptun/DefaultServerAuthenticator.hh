@@ -36,7 +36,7 @@ class Tunnel;
 class DefaultServerAuthenticator : public ServerAuthenticator {
 public:
 	// Construction/destruction
-	DefaultServerAuthenticator() throw(AuthError);
+	DefaultServerAuthenticator();
 	virtual ~DefaultServerAuthenticator();
 
 

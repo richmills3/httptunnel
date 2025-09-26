@@ -35,7 +35,7 @@ class Sock;
 class SockTunClient {
 public:
 	// Construction/destruction
-	SockTunClient() throw(TunnelError);
+	SockTunClient();
 	virtual ~SockTunClient();
 
 	// Accessors

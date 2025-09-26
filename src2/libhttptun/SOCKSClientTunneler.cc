@@ -53,7 +53,7 @@ extern GlobalConfig* g_pConfig;
 
 
 // Construction/destruction
-SOCKSClientTunneler::SOCKSClientTunneler(Server* server) throw(TunnelError)
+SOCKSClientTunneler::SOCKSClientTunneler(Server* server)
 : ClientTunneler(server)
 {
 	DPRINTV("SOCKSClientTunneler::SOCKSClientTunneler()");
@@ -76,7 +76,6 @@ SOCKSClientTunneler::~SOCKSClientTunneler()
 
 // Notification of a new socket connection
 void SOCKSClientTunneler::newConnectionArrived(Sock* insock)
-	throw(CommsError)
 {
 	DPRINTI("SOCKSClientTunneler::newConnectionArrived()");
 

@@ -87,7 +87,7 @@ HTTPConnection::~HTTPConnection()
 
 // Let us know the result of a connection attempt
 void HTTPConnection::connectResult(ConnectResultEvent::ConnectResultType result,
-	Sock* sock) throw(CommsError)
+	Sock* sock)
 {
 	#ifdef DEBUG_TUN
 	std::stringstream dbg;
@@ -107,7 +107,7 @@ void HTTPConnection::connectResult(ConnectResultEvent::ConnectResultType result,
 
 
 // Poll the other end of this connection with an empty GET message
-void HTTPConnection::poll(void) throw(CommsError)
+void HTTPConnection::poll(void)
 {
 	MutexVar mv(m_connMtx);
 

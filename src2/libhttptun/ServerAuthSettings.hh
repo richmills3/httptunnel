@@ -40,7 +40,7 @@ public:
 
 	// Mutators
 	void setServerSideAuth(AuthScheme scheme, std::string realm)
-		throw(AuthProcessingError);
+;
 
 	// Construct tunneling headers
 	virtual std::string getResponseHeader(std::string uri);

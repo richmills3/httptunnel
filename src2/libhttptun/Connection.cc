@@ -254,7 +254,7 @@ void Connection::setBlocked(bool blocked)
 
 // Prepare for a connect attempt to be made to the server
 void Connection::connectAttempt(const IPAddr& addr, Enums::Protocol prot,
-	bool ssl) throw(ConnectError)
+	bool ssl)
 {
 	// Flag we are trying to connect
 	MutexVar mv(m_connMtx);
@@ -270,7 +270,7 @@ void Connection::connectAttempt(const IPAddr& addr, Enums::Protocol prot,
 
 // Let us know the result of a connection attempt
 void Connection::connectResult(ConnectResultEvent::ConnectResultType result,
-	Sock* sock) throw(CommsError)
+	Sock* sock)
 {
 	#ifdef DEBUG_TUN
 	std::stringstream dbg;
@@ -303,7 +303,7 @@ void Connection::connectResult(ConnectResultEvent::ConnectResultType result,
 
 
 // Attempt to read from our connected socket
-void Connection::read(void) throw(CommsError)
+void Connection::read(void)
 {
 	//#ifdef DEBUG_TUN
 	//std::stringstream dbg;
@@ -322,7 +322,7 @@ void Connection::read(void) throw(CommsError)
 }
 
 // Attempt to write to our connected socket
-void Connection::write(MsgParms* parms) throw(CommsError)
+void Connection::write(MsgParms* parms)
 {
 	MutexVar mv(m_connMtx);
 
@@ -335,7 +335,7 @@ void Connection::write(MsgParms* parms) throw(CommsError)
 }
 
 // Attempt to flush any buffered data to our connected socket
-void Connection::flush(bool retry) throw(CommsError)
+void Connection::flush(bool retry)
 {
 	MutexVar mv(m_connMtx);
 
@@ -348,7 +348,7 @@ void Connection::flush(bool retry) throw(CommsError)
 }
 
 // Send some special out-of-band data
-void Connection::writeOutOfBand(RawBuff& outOfBand) throw(CommsError)
+void Connection::writeOutOfBand(RawBuff& outOfBand)
 {
 	DPRINTV("Connection::writeOutOfBand()");
 
@@ -422,7 +422,7 @@ void Connection::tellTunnelsAboutConnect(void)
 
 
 // Determine whether this connection can currently be shutdown cleanly
-bool Connection::canBeShutdown(void) throw(CommsError)
+bool Connection::canBeShutdown(void)
 {
 	MutexVar mv(m_connMtx);
 

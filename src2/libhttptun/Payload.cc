@@ -36,18 +36,18 @@ Payload::Payload()
 }
 
 Payload::Payload(SeqNo seqNo, const RawBuff& payload, bool split)
-	throw(MemoryError)
+
 : m_seqNo(seqNo), m_payload(payload), m_split(split), m_sent(false)
 {
 }
 
 Payload::Payload(SeqNo seqNo, const RawBuff& payload, unsigned int length,
-	bool split) throw(MemoryError)
+	bool split)
 : m_seqNo(seqNo), m_payload(payload, length), m_split(split), m_sent(false)
 {
 }
 
-Payload::Payload(const Payload& that) throw(MemoryError)
+Payload::Payload(const Payload& that)
 : m_seqNo(that.m_seqNo), m_payload(that.m_payload), m_split(that.m_split),
   m_sent(that.m_sent)
 {
@@ -59,7 +59,7 @@ Payload::~Payload()
 
 
 // Assignment
-Payload& Payload::operator=(const Payload& that) throw(MemoryError)
+Payload& Payload::operator=(const Payload& that)
 {
 	// Self assignment?
 	if(this != &that) {

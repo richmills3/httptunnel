@@ -106,7 +106,7 @@ HTTPResponseMsg::~HTTPResponseMsg()
 }
 
 // Construction from a raw read data stream
-HTTPResponseMsg::HTTPResponseMsg(RawBuff& readdata) throw(HTTPMsgParsingError)
+HTTPResponseMsg::HTTPResponseMsg(RawBuff& readdata)
 : HTTPMsg()
 {
 	const unsigned char *start, *end;
@@ -241,7 +241,7 @@ unsigned short HTTPResponseMsg::getResponseCode(void) const
 
 
 // Parse and extract any message content
-void HTTPResponseMsg::extractContent(RawBuff& readdata) throw(ParsingError)
+void HTTPResponseMsg::extractContent(RawBuff& readdata)
 {
 	DPRINTV("HTTPResponseMsg::extractContent");
 
@@ -287,7 +287,7 @@ std::string HTTPResponseMsg::getStartLine(void) const
 
 // Attempt to parse headers from a raw byte-stream
 void HTTPResponseMsg::parseHdrs(RawBuff& data, bool& eoh, std::string& hdrline)
-	throw(HTTPMsgParsingError)
+
 {
 	bool ok = true;
 	eoh = false;

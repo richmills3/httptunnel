@@ -40,7 +40,7 @@ public:
 	// Construction/destruction
 	TunnelerID();
 	TunnelerID(SideConfig* cfg);
-	TunnelerID(std::string id) throw(InvalidTunnelerID);
+	TunnelerID(std::string id);
 	TunnelerID(const TunnelerID& that);
 	~TunnelerID();
 

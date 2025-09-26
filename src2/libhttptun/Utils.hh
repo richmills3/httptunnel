@@ -85,7 +85,7 @@ public:
 	static std::string getIPInfo(const struct sockaddr* sockAddr);
 	static int getHostByName(std::string addr, struct hostent* host,
 		char* auxBuff, size_t auxBuffLen);
-	static AddrInfo getAddrInfo(std::string addr) throw(AddrLookupError);
+	static AddrInfo getAddrInfo(std::string addr);
 	static std::string getPeerName(int sockfd);
 	static unsigned int getSockPort(int sockfd);
 

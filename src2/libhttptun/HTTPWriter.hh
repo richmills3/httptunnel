@@ -65,10 +65,10 @@ protected:
 	/***********/
 
 	// Attempt to process some data to send out
-	virtual void processData(MsgParms* parms, RawBuff& out) throw(WriteError);
+	virtual void processData(MsgParms* parms, RawBuff& out);
 
 	// Construct appropriate HTTP message to encapsulate some data
-	HTTPMsg* createMsg(HTTPMsgParms* parms) throw(WriteError);
+	HTTPMsg* createMsg(HTTPMsgParms* parms);
 
 	// Create a new URL for some request
 	std::string createRequestURL(void);

@@ -53,19 +53,19 @@ static long* openSSL_lock_count;
 
 
 // Construction/destruction
-SSLSock::SSLSock(bool blocking) throw(SockError)
+SSLSock::SSLSock(bool blocking)
 : Sock(blocking), m_ctx(0), m_abio(0), m_sbio(0), m_ssl(0), m_cert(""),
   m_certKey(""), m_connectRetry(0)
 {
 }
 
-SSLSock::SSLSock(std::string cert, std::string key, bool blocking) throw(SockError)
+SSLSock::SSLSock(std::string cert, std::string key, bool blocking)
 : Sock(blocking), m_ctx(0), m_abio(0), m_sbio(0), m_ssl(0), m_cert(cert),
   m_certKey(key), m_connectRetry(0)
 {
 }
 
-SSLSock::SSLSock(int fd, std::string cliAddr, BIO* sbio, SSL* ssl) throw(SockError)
+SSLSock::SSLSock(int fd, std::string cliAddr, BIO* sbio, SSL* ssl)
 : Sock(fd, cliAddr), m_ctx(0), m_abio(0), m_sbio(sbio), m_ssl(ssl),
   m_cert(""), m_certKey(""), m_connectRetry(0)
 {
@@ -93,7 +93,7 @@ SSLSock::~SSLSock()
 
 
 // Wait for a new incoming SSL connection
-void SSLSock::newConnection(Tunneler* tunneler) throw(SockError)
+void SSLSock::newConnection(Tunneler* tunneler)
 {
 	MutexVar mv(m_mtx);
 
@@ -115,14 +115,14 @@ void SSLSock::newConnection(Tunneler* tunneler) throw(SockError)
 
 
 // Set socket listening
-void SSLSock::listen(void) throw(SockError)
+void SSLSock::listen(void)
 {
 	// SSL listen() functions performed by bind(), so nothing more to do
 }
 
 
 // Wait for a new incoming connection
-Sock* SSLSock::accept(void) throw(SockError)
+Sock* SSLSock::accept(void)
 {
 	MutexVar mv(m_mtx);
 
@@ -177,7 +177,6 @@ Sock* SSLSock::accept(void) throw(SockError)
 
 // Establish connection out
 void SSLSock::connect(IPAddr& ipaddr)
-	throw(SockError, CommsError)
 {
 	// Get address details
 	std::string addr = ipaddr.getHost();
@@ -239,7 +238,6 @@ void SSLSock::connect(IPAddr& ipaddr)
 
 // Read from socket
 int SSLSock::read(unsigned char* buff, size_t buffSize)
-	throw(SockError, CommsError)
 {
 	MutexVar mv(m_mtx);
 
@@ -283,7 +281,6 @@ again:
 
 // Write to socket
 int SSLSock::write(const unsigned char* buff, size_t buffSize)
-	throw(SockError, CommsError)
 {
 	MutexVar mv(m_mtx);
 
@@ -304,7 +301,7 @@ again:
 
 // Get the result of a non-blocking connect attempt
 void SSLSock::getConnectResult(bool& resultAvailable, bool& connected)
-	throw(SockError)
+
 {
 	MutexVar mv(m_mtx);
 
@@ -352,7 +349,7 @@ void SSLSock::getConnectResult(bool& resultAvailable, bool& connected)
 
 
 // Bind socket to an address
-void SSLSock::bind(IPAddr& ipaddr) throw(SockError)
+void SSLSock::bind(IPAddr& ipaddr)
 {
 	// Get address details
 	std::string addr = ipaddr.getHost();
@@ -434,7 +431,7 @@ void SSLSock::bind(IPAddr& ipaddr) throw(SockError)
 
 
 // Poll socket for reading
-bool SSLSock::pollRead(int timeout, bool& err, bool& hup) throw(SockError)
+bool SSLSock::pollRead(int timeout, bool& err, bool& hup)
 {
 	bool ready = Sock::pollRead(timeout, err, hup);
 
@@ -448,7 +445,7 @@ bool SSLSock::pollRead(int timeout, bool& err, bool& hup) throw(SockError)
 }
 
 // Poll socket for writing
-bool SSLSock::pollWrite(int timeout, bool& err) throw(SockError)
+bool SSLSock::pollWrite(int timeout, bool& err)
 {
 	bool ready = Sock::pollWrite(timeout, err);
 
@@ -463,7 +460,7 @@ bool SSLSock::pollWrite(int timeout, bool& err) throw(SockError)
 
 
 // Initialise SSL library
-void SSLSock::initSSL(void) throw(CommsError)
+void SSLSock::initSSL(void)
 {
 	if(!c_initSSL) {
 		c_initSSL = true;
@@ -488,7 +485,7 @@ void SSLSock::initSSL(void) throw(CommsError)
 
 
 // Close SSL library
-void SSLSock::shutdownSSL(void) throw(CommsError)
+void SSLSock::shutdownSSL(void)
 {
 	if(!c_shutdownSSL) {
 		c_shutdownSSL = true;
@@ -510,7 +507,7 @@ void SSLSock::shutdownSSL(void) throw(CommsError)
 
 
 // Close SSL session
-void SSLSock::close(void) throw(SockError)
+void SSLSock::close(void)
 {
 	DPRINTV("SSLSock::close()");
 
@@ -539,7 +536,7 @@ void SSLSock::close(void) throw(SockError)
 
 
 // Setup blocking mode for this socket
-void SSLSock::blocknonblock(void) throw(SockError)
+void SSLSock::blocknonblock(void)
 {
 	DPRINTV("SSLSock::blocknonblock()");
 

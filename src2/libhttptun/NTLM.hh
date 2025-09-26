@@ -41,10 +41,10 @@ public:
 
 	// Create next NTLM message
 	bool createNextMsg(RawBuff& buff, const std::string& user, const std::string& domain,
-		const std::string& passwd) throw(AuthProcessingError);
+		const std::string& passwd);
 
 	// Parse received NTLM message
-	void parseRecvdMsg(const std::string& msg) throw(AuthProcessingError);
+	void parseRecvdMsg(const std::string& msg);
 
 	// Reset our state
 	void reset(void);
@@ -89,9 +89,9 @@ private:
 	NTLM& operator=(const NTLM& that);
 
 	// NTLM message creation
-	void createNegotiateMsg(RawBuff& buff, const std::string& domain) throw(AuthProcessingError);
+	void createNegotiateMsg(RawBuff& buff, const std::string& domain);
 	void createAuthMsg(RawBuff& buff, const std::string& user, const std::string& domain,
-		const std::string& passwd) throw(AuthProcessingError);
+		const std::string& passwd);
 	void getLMResponse(const std::string& passwd, const unsigned char* challenge,
 		unsigned char* response);
 	void getNTLMResponse(const std::string& passwd, const unsigned char* challenge,
@@ -105,21 +105,21 @@ private:
 	void createNTLMClientNonce(unsigned char* nonce);
 
 	// Buffer encoding
-	RawBuff encShort(unsigned int val) const throw(MemoryError);
-	RawBuff encLong(unsigned int val) const throw(MemoryError);
-	RawBuff encUnicode(std::string str) const throw(MemoryError);
-	RawBuff encOem(std::string str) const throw(MemoryError);
+	RawBuff encShort(unsigned int val) const;
+	RawBuff encLong(unsigned int val) const;
+	RawBuff encUnicode(std::string str) const;
+	RawBuff encOem(std::string str) const;
 	void encSecBuff(const RawBuff& data, RawBuff& buff, unsigned int constLen)
-		throw(MemoryError);
+;
 
 	// Buffer decoding
-	unsigned int decShort(RawBuff& buff) const throw(AuthProcessingError);
-	unsigned int decLong(RawBuff& buff) const throw(AuthProcessingError);
-	std::string decUnicode(RawBuff& buff, unsigned int len) const throw(AuthProcessingError);
-	std::string decUnicode(const SecurityBuff& buff) const throw(AuthProcessingError);
-	std::string decOem(RawBuff& buff, unsigned int len) const throw(AuthProcessingError);
-	std::string decOem(const SecurityBuff& buff) const throw(AuthProcessingError);
-	SecurityBuff decSecBuff(RawBuff& buff, const RawBuff& origMsg) const throw(AuthProcessingError);
+	unsigned int decShort(RawBuff& buff) const;
+	unsigned int decLong(RawBuff& buff) const;
+	std::string decUnicode(RawBuff& buff, unsigned int len) const;
+	std::string decUnicode(const SecurityBuff& buff) const;
+	std::string decOem(RawBuff& buff, unsigned int len) const;
+	std::string decOem(const SecurityBuff& buff) const;
+	SecurityBuff decSecBuff(RawBuff& buff, const RawBuff& origMsg) const;
 
 
 	/********/

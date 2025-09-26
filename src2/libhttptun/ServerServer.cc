@@ -32,7 +32,7 @@ namespace HTTPTunnel {
 
 
 // Construction/destruction
-ServerServer::ServerServer(ServerSideConfig* serverConfig) throw(TunnelError)
+ServerServer::ServerServer(ServerSideConfig* serverConfig)
 : Server(serverConfig)
 {
 	DPRINTV("ServerServer::ServerServer()");

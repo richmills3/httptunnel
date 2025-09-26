@@ -36,11 +36,11 @@ class Sock;
 class ClientServer : public Server {
 public:
 	// Construction/destruction
-	ClientServer(ClientSideConfig* clientConfig) throw(TunnelError);
+	ClientServer(ClientSideConfig* clientConfig);
 	virtual ~ClientServer();
 
 	// Accessors
-	Sock* getSockTunSock(void) throw(TunnelError);
+	Sock* getSockTunSock(void);
 
 
 protected:

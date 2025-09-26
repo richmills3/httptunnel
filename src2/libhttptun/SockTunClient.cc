@@ -38,7 +38,7 @@ extern Logger* g_pLogger;
 
 
 // Construction/destruction
-SockTunClient::SockTunClient() throw(TunnelError)
+SockTunClient::SockTunClient()
 : m_mtx(), m_sock(0)
 {
 	DPRINTV("SockTunClient::SockTunClient()");

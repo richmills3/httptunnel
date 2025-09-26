@@ -55,7 +55,7 @@ class TunnelerID;
 class Tunneler : public EventReceiver {
 public:
 	// Construction/destruction
-	Tunneler(Server* server) throw(TunnelError);
+	Tunneler(Server* server);
 	virtual ~Tunneler();
 
 
@@ -68,10 +68,10 @@ public:
 	Server* getServerMutable(void);
 
 	// Get owning server configuration
-	const ClientSideConfig* getClientSideConfig(void) const throw(ConfigError);
-	const ServerSideConfig* getServerSideConfig(void) const throw(ConfigError);
-	ClientSideConfig* getClientSideConfigMutable(void) throw(ConfigError);
-	ServerSideConfig* getServerSideConfigMutable(void) throw(ConfigError);
+	const ClientSideConfig* getClientSideConfig(void) const;
+	const ServerSideConfig* getServerSideConfig(void) const;
+	ClientSideConfig* getClientSideConfigMutable(void);
+	ServerSideConfig* getServerSideConfigMutable(void);
 
 	// Get number of active managed tunnels
 	unsigned int getNoActiveTunnels(void);
@@ -107,28 +107,27 @@ public:
 	/**********/
 
 	// Notification of a new socket connection
-	virtual void newConnectionArrived(Sock* insock) throw(CommsError) = 0;
+	virtual void newConnectionArrived(Sock* insock) = 0;
 
 	// Notification that a tunnel has insufficient left/right connections to be viable
 	virtual void unviableTunnel(const TunnelID& tid) = 0;
 
 	// Notification of new tunneled/raw data arrival
 	virtual void rawDataArrived(unsigned int connID, const TunnelID& tid,
-		const RawBuff& raw) throw(LookupManagementError) = 0;
+		const RawBuff& raw) = 0;
 
 	// Check we have received an ack for some sent message
 	virtual void checkAckReceived(void) = 0;
 
 
 	// Notification of new HTTP message arrival
-	virtual void messageArrived(unsigned int connID, HTTPMsg* msg)
-		throw(LookupManagementError);
+	virtual void messageArrived(unsigned int connID, HTTPMsg* msg);
 
 	// Notification of some new default tunnel parameters
 	virtual void newTunnelParms(TunnelParms* parms, const TunnelerID& tid);
 
 	// Notification of a new UDP 'connection'
-	virtual void newUDPConnectionArrived(Sock* insock) throw(CommsError);
+	virtual void newUDPConnectionArrived(Sock* insock);
 
 	// Notification that a tunnel needs to be cleared down
 	virtual void shutdownTunnel(const TunnelID& tid, bool otherEndInitiated);
@@ -228,12 +227,11 @@ protected:
 	void addConnection(Connection* conn);
 	void destroyConnection(std::vector<Connection*>::iterator& cit);
 	void connectionClosing(std::vector<Connection*>::iterator& cit);
-	std::vector<Connection*>::iterator getConnection(unsigned int id)
-		throw(LookupManagementError);
+	std::vector<Connection*>::iterator getConnection(unsigned int id);
 
 	// Tunnel management
-	void destroyTunnel(Tunnel* tun) throw(LookupManagementError);
-	void tunnelClosing(Tunnel* tun) throw(LookupManagementError);
+	void destroyTunnel(Tunnel* tun);
+	void tunnelClosing(Tunnel* tun);
 
 	// Locate a tunnel matching some predicate
 	template<class P> Tunnel* getTunFromPred(P pred);

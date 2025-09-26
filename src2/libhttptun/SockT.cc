@@ -36,7 +36,7 @@ namespace HTTPTunnel {
 
 // Get socket options
 template<class T>
-void Sock::getSockOpt(int level, int optname, T& optres) throw(SockError)
+void Sock::getSockOpt(int level, int optname, T& optres)
 {
 	MutexVar mv(m_mtx);
 
@@ -48,7 +48,7 @@ void Sock::getSockOpt(int level, int optname, T& optres) throw(SockError)
 
 // Set socket options
 template<class T>
-void Sock::setSockOpt(int level, int optname, T& optval) throw(SockError)
+void Sock::setSockOpt(int level, int optname, T& optval)
 {
 	MutexVar mv(m_mtx);
 

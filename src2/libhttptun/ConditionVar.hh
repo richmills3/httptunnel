@@ -35,14 +35,14 @@ namespace HTTPTunnel {
 class ConditionVar {
 public:
 	// Construction/destruction
-	ConditionVar() throw(ConditionVarError);
-	~ConditionVar() throw(ConditionVarError);
+	ConditionVar();
+	~ConditionVar();
 
 	// Operations
-	void wait(MutexVar& mv) throw(ConditionVarError);
-	void timedwait(MutexVar& mv, const struct timeval& tm) throw(ConditionVarError);
-	void signal(void) throw(ConditionVarError);
-	void broadcast(void) throw(ConditionVarError);
+	void wait(MutexVar& mv);
+	void timedwait(MutexVar& mv, const struct timeval& tm);
+	void signal(void);
+	void broadcast(void);
 
 private:
 	// The pthread condition variable

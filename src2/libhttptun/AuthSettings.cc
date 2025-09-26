@@ -239,7 +239,7 @@ std::string AuthSettings::getResponseHeader(std::string uri)
 
 // Update current authentication scheme state
 void AuthSettings::updateAuthScheme(AuthScheme scheme,
-	const std::vector<std::string>& parms) throw(AuthProcessingError)
+	const std::vector<std::string>& parms)
 {
 	#ifdef DEBUG_TUN
 	DPRINTV("AuthSettings::updateAuthScheme()");

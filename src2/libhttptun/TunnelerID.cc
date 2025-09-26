@@ -62,7 +62,7 @@ TunnelerID::TunnelerID(SideConfig* cfg)
 	}
 }
 
-TunnelerID::TunnelerID(std::string id) throw(InvalidTunnelerID)
+TunnelerID::TunnelerID(std::string id)
 : m_cliName(), m_cliIP(), m_cliPort(0), m_protocol(Enums::TCP)
 {
 	// Split composite ID

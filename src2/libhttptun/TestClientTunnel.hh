@@ -72,7 +72,7 @@ protected:
 
 	// Create payload for tunneled msg to send to the destination
 	virtual void makeTunnelPayload(RawBuff& data, bool& split, unsigned int max)
-		throw(MemoryError);
+;
 
 	// Check message parms before resending
 	virtual void checkResendMsgParms(HTTPMsgParms* parms);

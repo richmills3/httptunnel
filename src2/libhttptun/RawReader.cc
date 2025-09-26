@@ -84,7 +84,7 @@ void RawReader::setTunnelID(const TunnelID& tid)
 
 // Process some newly read raw data - Caller hold mutex
 void RawReader::processData(const unsigned char* data, unsigned int length)
-	throw(ReadError)
+
 {
 	#ifdef DEBUG_LOG_DATA
 	// Log read data

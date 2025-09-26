@@ -68,7 +68,7 @@ ClientSockTunHandle& ClientSockTunHandle::operator=(const ClientSockTunHandle& t
 
 
 // Get socket being tunneled
-Sock* ClientSockTunHandle::getSock(void) const throw(TunnelError)
+Sock* ClientSockTunHandle::getSock(void) const
 {
 	return g_pConfig->getCliSockTunSock(m_tid);
 }

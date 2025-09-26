@@ -49,7 +49,7 @@ public:
 	/***********/
 
 	// Read and process some data from our socket
-	virtual void read(void) throw(CommsError);
+	virtual void read(void);
 
 	// Accessors
 	virtual bool dataRemaining(void) const;
@@ -63,7 +63,7 @@ protected:
 
 	// Attempt to process some newly read data
 	virtual void processData(const unsigned char* data, unsigned int length)
-		throw(ReadError) = 0;
+ = 0;
 
 	#ifdef DEBUG_LOG_DATA
 	// Log some newly read data

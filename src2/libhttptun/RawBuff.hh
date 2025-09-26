@@ -34,17 +34,17 @@ class RawBuff {
 public:
 	// Construction/destruction
 	RawBuff();
-	RawBuff(unsigned int length, bool zero) throw(MemoryError);
-	RawBuff(const unsigned char* data, unsigned int length) throw(MemoryError);
-	RawBuff(std::string& data) throw(MemoryError);
-	RawBuff(const std::vector<unsigned char>& data) throw(MemoryError);
-	RawBuff(const RawBuff& that) throw(MemoryError);
-	RawBuff(const RawBuff& that, unsigned int length) throw(MemoryError);
+	RawBuff(unsigned int length, bool zero);
+	RawBuff(const unsigned char* data, unsigned int length);
+	RawBuff(std::string& data);
+	RawBuff(const std::vector<unsigned char>& data);
+	RawBuff(const RawBuff& that);
+	RawBuff(const RawBuff& that, unsigned int length);
 	~RawBuff();
 
 	// Assignment operators
-	RawBuff& operator=(const RawBuff& that) throw(MemoryError);
-	RawBuff& operator=(const std::vector<unsigned char>& that) throw(MemoryError);
+	RawBuff& operator=(const RawBuff& that);
+	RawBuff& operator=(const std::vector<unsigned char>& that);
 
 	// Equality operator
 	bool operator==(const RawBuff& that) const;
@@ -74,26 +74,26 @@ public:
 	void clear(void);
 
 	// Erase some number of bytes from the start of our data
-	void erase(unsigned int length) throw(MemoryError);
+	void erase(unsigned int length);
 	// Erase everything from the start of our data to some position
-	void erase(const unsigned char* end) throw(MemoryError);
+	void erase(const unsigned char* end);
 
 	// Erase whitespace from our start
-	void eraseWS(void) throw(MemoryError);
+	void eraseWS(void);
 
 	// Append some data
-	void append(const void* data, unsigned int length) throw(MemoryError);
-	void append(std::string data) throw(MemoryError);
-	void append(const std::vector<unsigned char>& data) throw(MemoryError);
+	void append(const void* data, unsigned int length);
+	void append(std::string data);
+	void append(const std::vector<unsigned char>& data);
 	void append(const std::vector<unsigned char>& data, unsigned int length)
-		throw(MemoryError);
-	void append(const RawBuff& data) throw(MemoryError);
-	void append(const RawBuff& data, unsigned int length) throw(MemoryError);
-	void append(unsigned char data) throw(MemoryError);
+;
+	void append(const RawBuff& data);
+	void append(const RawBuff& data, unsigned int length);
+	void append(unsigned char data);
 
 	// Prepend some data
-	void prepend(const RawBuff& data) throw(MemoryError);
-	void prepend(const RawBuff& data, unsigned int length) throw(MemoryError);
+	void prepend(const RawBuff& data);
+	void prepend(const RawBuff& data, unsigned int length);
 
 
 	/*************/
@@ -111,7 +111,7 @@ public:
 
 	// Uuencode/Uudecode some of our data
 	void uuencode(unsigned int& length, std::string& res) const;
-	void uudecode(std::string& uuencoded) throw(MemoryError);
+	void uudecode(std::string& uuencoded);
 
 	// Base64 encode some of our data
 	void base64encode(unsigned int& length, std::string& res) const;
@@ -128,7 +128,7 @@ private:
 	/***********/
 
 	// Replace our data with something new
-	void replace(const void* data, unsigned int length) throw(MemoryError);
+	void replace(const void* data, unsigned int length);
 
 
 	/********/

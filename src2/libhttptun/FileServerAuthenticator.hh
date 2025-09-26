@@ -35,7 +35,7 @@ class ServerTunnel;
 class FileServerAuthenticator : public ServerAuthenticator {
 public:
 	// Construction/destruction
-	FileServerAuthenticator() throw(AuthError);
+	FileServerAuthenticator();
 	virtual ~FileServerAuthenticator();
 
 	/*************/

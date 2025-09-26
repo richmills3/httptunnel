@@ -37,7 +37,7 @@ namespace HTTPTunnel {
 class TunnelError : public std::exception {
 public:
 	TunnelError(std::string e);
-	virtual ~TunnelError() throw() {}
+	virtual ~TunnelError() noexcept {}
 	virtual std::string what(void) { return err; }
 	std::string trace(void) { return bt; }
 protected:

@@ -41,7 +41,7 @@ class Sock;
 class Server {
 public:
 	// Construction/destruction
-	Server(SideConfig* serverConfig) throw(TunnelError);
+	Server(SideConfig* serverConfig);
 	virtual ~Server();
 
 	// Accessors
@@ -69,7 +69,7 @@ protected:
 	void startServer(void);
 
 	// Configure our server socket
-	void configureSocket(bool ssl) throw(TunnelError);
+	void configureSocket(bool ssl);
 
 
 	/********/

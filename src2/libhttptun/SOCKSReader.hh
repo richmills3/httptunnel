@@ -46,7 +46,7 @@ public:
 	unsigned int getDestPort(void) const;
 
 	// Utilities
-	void tunnelConnected(bool tunOk) throw(CommsError);
+	void tunnelConnected(bool tunOk);
 
 
 protected:
@@ -67,8 +67,7 @@ protected:
 	/***********/
 
 	// Process some newly read raw data
-	virtual void processData(const unsigned char* data, unsigned int length)
-		throw(ReadError);
+	virtual void processData(const unsigned char* data, unsigned int length);
 
 
 private:
@@ -78,15 +77,13 @@ private:
 	/***********/
 
 	// SOCKS protocol handling
-	void socksVersion(const unsigned char* data, unsigned int length)
-		throw(ReadError);
-	void socksRequestRcv(const unsigned char* data, unsigned int length)
-		throw(ReadError);
-	void socksRequestRsp(bool ok) throw(ReadError);
+	void socksVersion(const unsigned char* data, unsigned int length);
+	void socksRequestRcv(const unsigned char* data, unsigned int length);
+	void socksRequestRsp(bool ok);
 
 	// Send a SOCKS message
-	void socksSendMsg(unsigned char* msg, size_t len) throw(ReadError);
-	void socksSendMsg(std::vector<unsigned char>& msg) throw(ReadError);
+	void socksSendMsg(unsigned char* msg, size_t len);
+	void socksSendMsg(std::vector<unsigned char>& msg);
 
 
 	/********/

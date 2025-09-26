@@ -50,7 +50,7 @@ Mutex Sock::c_idCountMtx;
 
 
 // Construction/destruction
-Sock::Sock(bool blocking) throw(SockError)
+Sock::Sock(bool blocking)
 : m_mtx(), m_fd(-1), m_listenAddr(), m_listenAddrLen(0), m_connectedClientAddr(),
   m_blocking(blocking), m_id(0)
 {
@@ -60,7 +60,7 @@ Sock::Sock(bool blocking) throw(SockError)
 	m_id = getNextSockID();
 }
 
-Sock::Sock(int fd, std::string cliAddr) throw(SockError)
+Sock::Sock(int fd, std::string cliAddr)
 : m_mtx(), m_fd(fd), m_listenAddr(), m_listenAddrLen(0), m_connectedClientAddr(cliAddr),
   m_blocking(false), m_id(0)
 {
@@ -100,7 +100,7 @@ int Sock::getFD(void) const
 
 
 // Release and return our underlying socket descriptor
-int Sock::release(void) throw(SockError)
+int Sock::release(void)
 {
 	int sockfd = -1;
 
@@ -120,7 +120,7 @@ int Sock::release(void) throw(SockError)
 
 
 // Set blocking mode for socket
-void Sock::setBlocking(bool blocking) throw(SockError)
+void Sock::setBlocking(bool blocking)
 {
 	MutexVar mv(m_mtx);
 
@@ -138,7 +138,7 @@ void Sock::setBlocking(bool blocking) throw(SockError)
 
 
 // Bind socket to an address
-void Sock::bind(IPAddr& ipaddr) throw(SockError)
+void Sock::bind(IPAddr& ipaddr)
 {
 	// Get address details
 	std::string addr = ipaddr.getHost();
@@ -208,7 +208,7 @@ void Sock::bind(IPAddr& ipaddr) throw(SockError)
 
 
 // Poll socket for reading
-bool Sock::pollRead(int timeout, bool& err, bool& hup) throw(SockError)
+bool Sock::pollRead(int timeout, bool& err, bool& hup)
 {
 	bool ready = false;
 	err = hup = false;
@@ -242,7 +242,7 @@ bool Sock::pollRead(int timeout, bool& err, bool& hup) throw(SockError)
 
 
 // Poll socket for writing
-bool Sock::pollWrite(int timeout, bool& err) throw(SockError)
+bool Sock::pollWrite(int timeout, bool& err)
 {
 	bool ready = false;
 	err = false;
@@ -278,7 +278,7 @@ bool Sock::pollWrite(int timeout, bool& err) throw(SockError)
 
 
 // Create socket descriptor for use with some address
-void Sock::createSockFD(const IPAddr& addr, int type) throw(SockError)
+void Sock::createSockFD(const IPAddr& addr, int type)
 {
 	int sockfd = -1;
 
@@ -332,7 +332,7 @@ void Sock::createSockFD(const IPAddr& addr, int type) throw(SockError)
 
 
 // Close socket
-void Sock::close(void) throw(SockError)
+void Sock::close(void)
 {
 	DPRINTV("Sock::close()");
 
@@ -360,7 +360,7 @@ again:
 
 
 // Setup blocking mode for this socket
-void Sock::blocknonblock(void) throw(SockError)
+void Sock::blocknonblock(void)
 {
 	DPRINTV("Sock::blocknonblock()");
 

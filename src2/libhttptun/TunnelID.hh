@@ -1,4 +1,6 @@
-/* (C) 2005 Richard Mills / The Linux Academy Ltd.
+/* (C) 2005 Richard Mills / The Linux Acad	TunnelID(std::string id);
+	TunnelID(const TunnelID& that);
+	~TunnelID(); Ltd.
  *
  * Uniquely identify an individual tunneled connection.
  *
@@ -40,7 +42,7 @@ public:
 	// Construction/destruction
 	TunnelID();
 	TunnelID(ClientSideConfig* cfg);
-	TunnelID(std::string id) throw(InvalidTunnelID, InvalidTunnelerID);
+	TunnelID(std::string id);
 	TunnelID(const TunnelID& that);
 	~TunnelID();
 

@@ -98,7 +98,7 @@ GlobalConfig::~GlobalConfig()
 
 
 // Serialize to a config file
-void GlobalConfig::dumpToFile(std::string name) throw(ConfigError)
+void GlobalConfig::dumpToFile(std::string name)
 {
 	MutexVar mv(m_mtx);
 
@@ -169,7 +169,7 @@ void GlobalConfig::dumpToFile(std::string name) throw(ConfigError)
 void GlobalConfig::configureServer(bool ssl, bool sockTun, std::string cert,
 	std::string certKey, IPAddr listenIP, std::string firewallIPs, std::string firewallPorts,
 	bool auth, std::map<std::string, std::string> &passwds, std::map<std::string,
-	unsigned int> &tunnelnos, std::map<std::string, unsigned int> &bandwidths) throw(AuthError)
+	unsigned int> &tunnelnos, std::map<std::string, unsigned int> &bandwidths)
 {
 	MutexVar mv(m_mtx);
 	m_serverConfigs.push_back(new ServerSideConfig(ssl, sockTun, cert, certKey, listenIP,
@@ -178,7 +178,7 @@ void GlobalConfig::configureServer(bool ssl, bool sockTun, std::string cert,
 #else
 void GlobalConfig::configureServer(bool ssl, bool sockTun, std::string cert,
 	std::string certKey, IPAddr listenIP, std::string firewallIPs, std::string firewallPorts,
-	bool auth) throw(AuthError)
+	bool auth)
 {
 	MutexVar mv(m_mtx);
 	m_serverConfigs.push_back(new ServerSideConfig(ssl, sockTun, cert, certKey, listenIP,
@@ -193,7 +193,7 @@ void GlobalConfig::reconfigureServer(unsigned int no, bool ssl, bool sockTun,
 	std::string cert, std::string certKey, IPAddr listenIP, std::string firewallIPs,
 	std::string firewallPorts, bool auth, std::map<std::string, std::string> &passwds,
 	std::map<std::string, unsigned int> &tunnelnos, std::map<std::string, unsigned int> &bandwidths)
-	throw(TunnelError)
+
 {
 	MutexVar mv(m_mtx);
 
@@ -211,7 +211,7 @@ void GlobalConfig::reconfigureServer(unsigned int no, bool ssl, bool sockTun,
 #else
 void GlobalConfig::reconfigureServer(unsigned int no, bool ssl, bool sockTun,
 	std::string cert, std::string certKey, IPAddr listenIP, std::string firewallIPs,
-	std::string firewallPorts, bool auth) throw(TunnelError)
+	std::string firewallPorts, bool auth)
 {
 	MutexVar mv(m_mtx);
 
@@ -230,7 +230,7 @@ void GlobalConfig::reconfigureServer(unsigned int no, bool ssl, bool sockTun,
 
 #ifdef AUTH_FILE
 // Configure default server
-unsigned int GlobalConfig::configureDefaultServer(void) throw(AuthError)
+unsigned int GlobalConfig::configureDefaultServer(void)
 {
 	std::map<std::string, std::string> passwds;
 	std::map<std::string, unsigned int> tunnelnos, bandwidths;
@@ -245,7 +245,7 @@ unsigned int GlobalConfig::configureDefaultServer(void) throw(AuthError)
 }
 #else
 // Configure default server
-unsigned int GlobalConfig::configureDefaultServer(void) throw(AuthError)
+unsigned int GlobalConfig::configureDefaultServer(void)
 {
 	MutexVar mv(m_mtx);
 
@@ -298,7 +298,7 @@ void GlobalConfig::configureClient(Enums::Protocol prot, bool ssl, IPAddr listen
 // Reconfigure a client
 void GlobalConfig::reconfigureClient(unsigned int no, Enums::Protocol prot, bool ssl,
 	bool sockTun, IPAddr listenIP, IPAddr serverIP, std::string suser, std::string spasswd,
-	std::string dhost, unsigned int dport, std::string tune) throw(TunnelError)
+	std::string dhost, unsigned int dport, std::string tune)
 {
 	MutexVar mv(m_mtx);
 
@@ -316,7 +316,7 @@ void GlobalConfig::reconfigureClient(unsigned int no, Enums::Protocol prot, bool
 void GlobalConfig::reconfigureClient(unsigned int no, Enums::Protocol prot, bool ssl,
 	bool sockTun, IPAddr listenIP, IPAddr serverIP, std::string suser, std::string spasswd,
 	std::string dhost, unsigned int dport, std::string tune, IPAddr proxyIP, std::string puser,
-	std::string ppasswd) throw(TunnelError)
+	std::string ppasswd)
 {
 	MutexVar mv(m_mtx);
 
@@ -334,7 +334,7 @@ void GlobalConfig::reconfigureClient(unsigned int no, Enums::Protocol prot, bool
 
 void GlobalConfig::reconfigureClient(unsigned int no, Enums::Protocol prot, bool ssl,
 	IPAddr listenIP, IPAddr serverIP, std::string suser, std::string spasswd,
-	std::string tune) throw(TunnelError)
+	std::string tune)
 {
 	MutexVar mv(m_mtx);
 
@@ -351,7 +351,7 @@ void GlobalConfig::reconfigureClient(unsigned int no, Enums::Protocol prot, bool
 
 void GlobalConfig::reconfigureClient(unsigned int no, Enums::Protocol prot, bool ssl,
 	IPAddr listenIP, IPAddr serverIP, std::string suser, std::string spasswd,
-	std::string tune, IPAddr proxyIP, std::string puser, std::string ppasswd) throw(TunnelError)
+	std::string tune, IPAddr proxyIP, std::string puser, std::string ppasswd)
 {
 	MutexVar mv(m_mtx);
 
@@ -382,14 +382,14 @@ unsigned int GlobalConfig::configureDefaultClient(void)
 
 // Setup any additional config required for client tunnelers
 void GlobalConfig::additionalClientConfig(const TunnelerID& tid,
-	const ClientConfigBlob& blob) throw(TunnelError)
+	const ClientConfigBlob& blob)
 {
 	// No additional configuration currently required for clients
 }
 
 // Setup any additional config required for server tunnelers
 void GlobalConfig::additionalServerConfig(const TunnelerID& tid,
-	const ServerConfigBlob& blob) throw(TunnelError)
+	const ServerConfigBlob& blob)
 {
 	MutexVar mv(m_mtx);
 
@@ -424,7 +424,7 @@ void GlobalConfig::additionalServerConfig(const TunnelerID& tid,
 
 
 // Get ID of last configured client/server tunneler
-TunnelerID GlobalConfig::getLastTunnelerID(void) throw(TunnelError)
+TunnelerID GlobalConfig::getLastTunnelerID(void)
 {
 	MutexVar mv(m_mtx);
 
@@ -525,7 +525,7 @@ void GlobalConfig::setDataLogFileStem(std::string stem)
 
 
 // Create local servers
-void GlobalConfig::createLocalServers(void) throw(TunnelError)
+void GlobalConfig::createLocalServers(void)
 {
 	MutexVar mv(m_mtx);
 
@@ -535,7 +535,7 @@ void GlobalConfig::createLocalServers(void) throw(TunnelError)
 }
 
 // Create named local server
-void GlobalConfig::createNamedLocalServer(unsigned int no) throw(TunnelError)
+void GlobalConfig::createNamedLocalServer(unsigned int no)
 {
 	MutexVar mv(m_mtx);
 
@@ -556,7 +556,7 @@ void GlobalConfig::createNamedLocalServer(unsigned int no) throw(TunnelError)
 }
 
 // Create named local server
-void GlobalConfig::createNamedLocalServer(const TunnelerID& tid) throw(TunnelError)
+void GlobalConfig::createNamedLocalServer(const TunnelerID& tid)
 {
 	MutexVar mv(m_mtx);
 
@@ -579,7 +579,7 @@ void GlobalConfig::destroyLocalServers(void)
 }
 
 // Destroy specified local server/config
-void GlobalConfig::destroyNamedLocalServer(unsigned int no) throw(TunnelError)
+void GlobalConfig::destroyNamedLocalServer(unsigned int no)
 {
 	MutexVar mv(m_mtx);
 
@@ -611,7 +611,7 @@ void GlobalConfig::destroyNamedLocalServer(unsigned int no) throw(TunnelError)
 }
 
 // Destroy specified local server/config
-void GlobalConfig::destroyNamedLocalServer(const TunnelerID& tid) throw(TunnelError)
+void GlobalConfig::destroyNamedLocalServer(const TunnelerID& tid)
 {
 	MutexVar mv(m_mtx);
 
@@ -625,7 +625,7 @@ void GlobalConfig::destroyNamedLocalServer(const TunnelerID& tid) throw(TunnelEr
 
 
 // Initiate clean shutdown of all local server tunnels
-void GlobalConfig::shutdownNamedLocalServerTunnels(unsigned int no) throw(TunnelError)
+void GlobalConfig::shutdownNamedLocalServerTunnels(unsigned int no)
 {
 	MutexVar mv(m_mtx);
 
@@ -649,7 +649,7 @@ void GlobalConfig::shutdownNamedLocalServerTunnels(unsigned int no) throw(Tunnel
 }
 
 // Initiate clean shutdown of all local server tunnels
-void GlobalConfig::shutdownNamedLocalServerTunnels(const TunnelerID& tid) throw(TunnelError)
+void GlobalConfig::shutdownNamedLocalServerTunnels(const TunnelerID& tid)
 {
 	MutexVar mv(m_mtx);
 
@@ -676,7 +676,7 @@ bool GlobalConfig::bigEndian(void)
 
 
 // Get socket descriptor for a client socket tunnel
-Sock* GlobalConfig::getCliSockTunSock(const TunnelerID& tid) throw(TunnelError)
+Sock* GlobalConfig::getCliSockTunSock(const TunnelerID& tid)
 {
 	Sock* sock = 0;
 
@@ -703,7 +703,7 @@ Sock* GlobalConfig::getCliSockTunSock(const TunnelerID& tid) throw(TunnelError)
 
 // Get stats for all tunnels carried by the specified tunneler
 void GlobalConfig::getTunnelerTunnelStats(const TunnelerID& tid,
-	std::vector<TunnelStats>& stats) throw(TunnelError)
+	std::vector<TunnelStats>& stats)
 {
 	// Clear results
 	stats.clear();
@@ -724,7 +724,7 @@ void GlobalConfig::getTunnelerTunnelStats(const TunnelerID& tid,
 
 
 // Get ID of last client/server config - Caller holds mutex
-unsigned int GlobalConfig::getLastConfigID(void) const throw(TunnelError)
+unsigned int GlobalConfig::getLastConfigID(void) const
 {
 	// Most recent config will be last index in list
 	if(m_serverConfigs.size() > 0)
@@ -737,7 +737,6 @@ unsigned int GlobalConfig::getLastConfigID(void) const throw(TunnelError)
 
 // Get ID of client/server config from tunneler ID - Caller holds mutex
 unsigned int GlobalConfig::getConfigIDFromTunnelerID(const TunnelerID& tid)
-	throw(TunnelError)
 {
 	// Look for matching tunneler ID in list of configs
 	bool foundIt = false;
@@ -764,7 +763,7 @@ unsigned int GlobalConfig::getConfigIDFromTunnelerID(const TunnelerID& tid)
 
 
 // Lookup client tunneler with the specified index - Caller holds mutex
-ClientServer* GlobalConfig::getClientServer(unsigned int idx) throw(TunnelError)
+ClientServer* GlobalConfig::getClientServer(unsigned int idx)
 {
 	// Check we have a server with this id
 	if(m_servers.size() <= idx) {
@@ -785,7 +784,7 @@ ClientServer* GlobalConfig::getClientServer(unsigned int idx) throw(TunnelError)
 }
 
 // Lookup server tunneler with the specified index - Caller holds mutex
-ServerServer* GlobalConfig::getServerServer(unsigned int idx) throw(TunnelError)
+ServerServer* GlobalConfig::getServerServer(unsigned int idx)
 {
 	// Check we have a server with this id
 	if(m_servers.size() <= idx) {

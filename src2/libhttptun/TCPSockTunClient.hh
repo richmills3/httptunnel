@@ -34,7 +34,7 @@ namespace HTTPTunnel {
 class TCPSockTunClient : public SockTunClient {
 public:
 	// Construction/destruction
-	TCPSockTunClient(IPAddr& addr) throw(TunnelError);
+	TCPSockTunClient(IPAddr& addr);
 	virtual ~TCPSockTunClient();
 
 protected:

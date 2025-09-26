@@ -58,7 +58,7 @@ public:
 	/**********/
 
 	// Try to do the connect
-	Sock* doConnect(void) throw(ConnectError);
+	Sock* doConnect(void);
 
 
 private:
@@ -77,10 +77,10 @@ private:
 	/***********/
 
 	// Initiate a connect
-	Sock* initiateConnect(void) throw(ConnectError);
+	Sock* initiateConnect(void);
 
 	// Check whether an asynchronous connect has completed
-	Sock* checkAsyncConnect(void) throw(ConnectError);
+	Sock* checkAsyncConnect(void);
 
 	// Increase asynchronous connect period
 	void scaleAsyncPeriod(bool reset);

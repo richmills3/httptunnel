@@ -265,7 +265,6 @@ bool HTTPMsg::allRespHeaders(void) const
 
 // Attempt to parse headers from a raw byte-stream
 void HTTPMsg::parseHdrs(RawBuff& data, bool& eoh, std::string& hdrline)
-	throw(HTTPMsgParsingError)
 {
 	bool ok = true;
 	bool thisSplit = false;

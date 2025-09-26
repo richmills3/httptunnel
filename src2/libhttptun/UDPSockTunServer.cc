@@ -40,7 +40,7 @@ extern Logger* g_pLogger;
 
 
 // Construction/destruction
-UDPSockTunServer::UDPSockTunServer(const SockTunCallback* userCallback) throw(TunnelError)
+UDPSockTunServer::UDPSockTunServer(const SockTunCallback* userCallback)
 : SockTunServer(userCallback), m_threadMgr()
 {
 	DPRINTV("UDPSockTunServer::UDPSockTunServer()");

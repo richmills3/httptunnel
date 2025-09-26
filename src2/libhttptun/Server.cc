@@ -47,7 +47,7 @@ extern Logger* g_pLogger;
 
 
 // Construction/destruction
-Server::Server(SideConfig* serverConfig) throw(TunnelError)
+Server::Server(SideConfig* serverConfig)
 : m_thread(0), m_shutDown(false), m_serverConfig(serverConfig), m_sock(0),
   m_tunneler(0), m_serverThreadStartMtx(), m_serverThreadStartCond(),
   m_serverThreadContMtx(), m_serverThreadContCond(), m_threadMgr(), m_mtx()
@@ -178,7 +178,7 @@ void Server::startServer(void)
 
 
 // Configure our server socket
-void Server::configureSocket(bool ssl) throw(TunnelError)
+void Server::configureSocket(bool ssl)
 {
 	// Create listening socket
 	if(ssl) {

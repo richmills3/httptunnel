@@ -32,19 +32,19 @@ namespace HTTPTunnel {
 class TCPSock : public Sock {
 public:
 	// Construction/destruction
-	TCPSock(bool blocking = false) throw(SockError);
-	TCPSock(int fd, std::string cliAddr) throw(SockError);
+	TCPSock(bool blocking = false);
+	TCPSock(int fd, std::string cliAddr);
 	virtual ~TCPSock();
 
 	// Utilities
-	virtual void newConnection(Tunneler* tunneler) throw(SockError);
-	virtual void listen(void) throw(SockError);
-	virtual Sock* accept(void) throw(SockError);
-	virtual void connect(IPAddr& ipaddr) throw(SockError, CommsError);
-	virtual int read(unsigned char* buff, size_t buffSize) throw(SockError, CommsError);
-	virtual int write(const unsigned char* buff, size_t buffSize) throw(SockError, CommsError);
-	virtual void getConnectResult(bool& resultAvailable, bool& connected) throw(SockError);
-	virtual void bind(IPAddr& ipaddr) throw(SockError);
+	virtual void newConnection(Tunneler* tunneler);
+	virtual void listen(void);
+	virtual Sock* accept(void);
+	virtual void connect(IPAddr& ipaddr);
+	virtual int read(unsigned char* buff, size_t buffSize);
+	virtual int write(const unsigned char* buff, size_t buffSize);
+	virtual void getConnectResult(bool& resultAvailable, bool& connected);
+	virtual void bind(IPAddr& ipaddr);
 
 
 protected:

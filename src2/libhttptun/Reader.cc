@@ -69,7 +69,7 @@ Reader::~Reader()
 
 
 // Read and process some data from our socket
-void Reader::read(void) throw(CommsError)
+void Reader::read(void)
 {
 	MutexVar mv(m_mtx);
 

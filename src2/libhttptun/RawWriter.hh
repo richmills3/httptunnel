@@ -53,7 +53,7 @@ protected:
 	/***********/
 
 	// Attempt to process some data to send out
-	virtual void processData(MsgParms* parms, RawBuff& out) throw(WriteError);
+	virtual void processData(MsgParms* parms, RawBuff& out);
 
 };
 

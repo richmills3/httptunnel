@@ -36,7 +36,7 @@ class Tunnel;
 class ClientAuthenticator : public Authenticator {
 public:
 	// Construction/destruction
-	ClientAuthenticator() throw(AuthError);
+	ClientAuthenticator();
 	virtual ~ClientAuthenticator();
 
 

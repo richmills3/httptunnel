@@ -36,12 +36,12 @@ class MutexVar {
 
 public:
 	// Construction/destruction
-	MutexVar(Mutex& mtx) throw(MutexError);
-	~MutexVar() throw(MutexError);
+	MutexVar(Mutex& mtx);
+	~MutexVar();
 
 	// Duplicate some mutex functions
-	void lock(void) throw(MutexError);
-	void unlock(void) throw(MutexError);
+	void lock(void);
+	void unlock(void);
 
 	// Accessors
 	pthread_mutex_t* getMtx(void);

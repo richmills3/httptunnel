@@ -70,7 +70,7 @@ public:
 	/*************/
 
 	// Serialize to a config file
-	void dumpToFile(std::string name) throw(ConfigError);
+	void dumpToFile(std::string name);
 
 
 	/**********************/
@@ -83,11 +83,11 @@ public:
 		IPAddr listenIP, std::string firewallIPs, std::string firewallPorts, bool auth,
 		std::map<std::string, std::string> &passwds,
 		std::map<std::string, unsigned int> &tunnelnos,
-		std::map<std::string, unsigned int> &bandwidths) throw(AuthError);
+		std::map<std::string, unsigned int> &bandwidths);
 	#else
 	void configureServer(bool ssl, bool sockTun, std::string cert, std::string certKey,
 		IPAddr listenIP, std::string firewallIPs, std::string firewallPorts, bool auth)
-		throw(AuthError);
+;
 	#endif
 
 	#ifdef AUTH_FILE
@@ -95,14 +95,14 @@ public:
 		std::string certKey, IPAddr listenIP, std::string firewallIPs,
 		std::string firewallPorts, bool auth, std::map<std::string, std::string> &passwds,
 		std::map<std::string, unsigned int> &tunnelnos,
-		std::map<std::string, unsigned int> &bandwidths) throw(TunnelError);
+		std::map<std::string, unsigned int> &bandwidths);
 	#else
 	void reconfigureServer(unsigned int no, bool ssl, bool sockTun, std::string cert,
 		std::string certKey, IPAddr listenIP, std::string firewallIPs, std::string firewallPorts,
-		bool auth) throw(TunnelError);
+		bool auth);
 	#endif
 
-	unsigned int configureDefaultServer(void) throw(AuthError);
+	unsigned int configureDefaultServer(void);
 
 	void configureClient(Enums::Protocol prot, bool ssl, bool sockTun, IPAddr listenIP,
 		IPAddr serverIP, std::string suser, std::string spasswd, std::string dhost,
@@ -119,29 +119,27 @@ public:
 
 	void reconfigureClient(unsigned int no, Enums::Protocol prot, bool ssl, bool sockTun, 
 		IPAddr listenIP, IPAddr serverIP, std::string suser, std::string spasswd,
-		std::string dhost, unsigned int dport, std::string tune) throw(TunnelError);
+		std::string dhost, unsigned int dport, std::string tune);
 	void reconfigureClient(unsigned int no, Enums::Protocol prot, bool ssl, bool sockTun,
 		IPAddr listenIP, IPAddr serverIP, std::string suser, std::string spasswd,
 		std::string dhost, unsigned int dport, std::string tune, IPAddr proxyIP,
-		std::string puser, std::string ppasswd) throw(TunnelError);
+		std::string puser, std::string ppasswd);
 	void reconfigureClient(unsigned int no, Enums::Protocol prot, bool ssl, IPAddr listenIP,
 		IPAddr serverIP, std::string suser, std::string spasswd, std::string tune)
-		throw(TunnelError);
+;
 	void reconfigureClient(unsigned int no, Enums::Protocol prot, bool ssl, IPAddr listenIP,
 		IPAddr serverIP, std::string suser, std::string spasswd, std::string tune,
-		IPAddr proxyIP, std::string puser, std::string ppasswd) throw(TunnelError);
+		IPAddr proxyIP, std::string puser, std::string ppasswd);
 
 	unsigned int configureDefaultClient(void);
 
 
 	// Setup any additional config required for socket tunnels
-	void additionalClientConfig(const TunnelerID& tid, const ClientConfigBlob& blob)
-		throw(TunnelError);
-	void additionalServerConfig(const TunnelerID& tid, const ServerConfigBlob& blob)
-		throw(TunnelError);
+	void additionalClientConfig(const TunnelerID& tid, const ClientConfigBlob& blob);
+	void additionalServerConfig(const TunnelerID& tid, const ServerConfigBlob& blob);
 
 	// Get ID of last configured client/server tunneler
-	TunnelerID getLastTunnelerID(void) throw(TunnelError);
+	TunnelerID getLastTunnelerID(void);
 
 	// Get version identifier
 	std::string getVersionStr(void) const;
@@ -176,16 +174,16 @@ public:
 	void setDataLogFileStem(std::string stem);
 
 	// Create/destroy local servers
-	void createLocalServers(void) throw(TunnelError);
-	void createNamedLocalServer(unsigned int no) throw(TunnelError);
-	void createNamedLocalServer(const TunnelerID& tid) throw(TunnelError);
+	void createLocalServers(void);
+	void createNamedLocalServer(unsigned int no);
+	void createNamedLocalServer(const TunnelerID& tid);
 	void destroyLocalServers(void);
-	void destroyNamedLocalServer(unsigned int no) throw(TunnelError);
-	void destroyNamedLocalServer(const TunnelerID& tid) throw(TunnelError);
+	void destroyNamedLocalServer(unsigned int no);
+	void destroyNamedLocalServer(const TunnelerID& tid);
 
 	// Initiate clean shutdown of all local server tunnels
-	void shutdownNamedLocalServerTunnels(unsigned int no) throw(TunnelError);
-	void shutdownNamedLocalServerTunnels(const TunnelerID& tid) throw(TunnelError);
+	void shutdownNamedLocalServerTunnels(unsigned int no);
+	void shutdownNamedLocalServerTunnels(const TunnelerID& tid);
 
 	// Have we got at least one client or server configured?
 	bool confCliSvr(void);
@@ -194,11 +192,10 @@ public:
 	bool bigEndian(void);
 
 	// Get socket descriptor for a client socket tunnel
-	Sock* getCliSockTunSock(const TunnelerID& tid) throw(TunnelError);
+	Sock* getCliSockTunSock(const TunnelerID& tid);
 
 	// Get stats for all tunnels carried by the specified tunneler
-	void getTunnelerTunnelStats(const TunnelerID& tid, std::vector<TunnelStats>& stats)
-		throw(TunnelError);
+	void getTunnelerTunnelStats(const TunnelerID& tid, std::vector<TunnelStats>& stats);
 
 
 private:
@@ -208,14 +205,14 @@ private:
 	/***********/
 
 	// Get ID of last client/server config
-	unsigned int getLastConfigID(void) const throw(TunnelError);
+	unsigned int getLastConfigID(void) const;
 
 	// Get ID of client/server config from tunneler ID
-	unsigned int getConfigIDFromTunnelerID(const TunnelerID& tid) throw(TunnelError);
+	unsigned int getConfigIDFromTunnelerID(const TunnelerID& tid);
 
 	// Lookup client/server tunneler with the specified index
-	ClientServer* getClientServer(unsigned int idx) throw(TunnelError);
-	ServerServer* getServerServer(unsigned int idx) throw(TunnelError);
+	ClientServer* getClientServer(unsigned int idx);
+	ServerServer* getServerServer(unsigned int idx);
 
 	// Tell all client tunnelers about a change to testing
 	void activateTesting(void);

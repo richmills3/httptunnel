@@ -33,7 +33,7 @@ namespace HTTPTunnel {
 class UDPSockTunServer : public SockTunServer {
 public:
 	// Construction/destruction
-	UDPSockTunServer(const SockTunCallback* userCallback) throw(TunnelError);
+	UDPSockTunServer(const SockTunCallback* userCallback);
 	virtual ~UDPSockTunServer();
 
 protected:

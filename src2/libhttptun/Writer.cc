@@ -78,7 +78,7 @@ Writer::~Writer()
 
 
 // Process and write some message data to our socket
-void Writer::write(MsgParms* parms) throw(CommsError)
+void Writer::write(MsgParms* parms)
 {
 	// Lock data buffer while we process more data into it
 	MutexVar mv(m_mtx);
@@ -91,7 +91,7 @@ void Writer::write(MsgParms* parms) throw(CommsError)
 }
 
 // Write some out-of-band data
-void Writer::writeOutOfBand(RawBuff& outOfBand) throw(CommsError)
+void Writer::writeOutOfBand(RawBuff& outOfBand)
 {
 	// Lock data buffer while we process more data into it
 	MutexVar mv(m_mtx);
@@ -104,7 +104,7 @@ void Writer::writeOutOfBand(RawBuff& outOfBand) throw(CommsError)
 }
 
 // Try to flush all buffered data
-bool Writer::flush(bool retry) throw(CommsError)
+bool Writer::flush(bool retry)
 {
 	MutexVar mv(m_mtx);
 
@@ -185,7 +185,7 @@ void Writer::logData(const RawBuff& data, std::ofstream* file,
 
 
 // Write raw data to our socket - Caller holds mutex
-void Writer::rawWrite(void) throw(WriteError)
+void Writer::rawWrite(void)
 {
 	// Any data to send?
 	int size = m_buff.getLength();

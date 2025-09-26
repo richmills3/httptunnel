@@ -28,7 +28,7 @@
 namespace HTTPTunnel {
 
 // Construction/destruction
-Mutex::Mutex() throw(MutexError)
+Mutex::Mutex()
 {
    // Set attribute for recursive mutex
    if(pthread_mutexattr_init(&m_attr) != 0)
@@ -47,14 +47,14 @@ Mutex::~Mutex()
 
 
 // Lock the mutex
-void Mutex::lock(void) throw(MutexError)
+void Mutex::lock(void)
 {
    if(pthread_mutex_lock(&m_mutex) != 0)
       throw MutexError("pthread_mutex_lock() failed");
 }
 
 // Unlock the mutex
-void Mutex::unlock(void) throw(MutexError)
+void Mutex::unlock(void)
 {
    if(pthread_mutex_unlock(&m_mutex) != 0)
       throw MutexError("pthread_mutex_unlock() failed");

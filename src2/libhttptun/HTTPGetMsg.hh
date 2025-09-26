@@ -41,7 +41,7 @@ public:
 	virtual ~HTTPGetMsg();
 
 	// Construction from a raw read data stream
-	HTTPGetMsg(RawBuff& readdata) throw(HTTPMsgParsingError);
+	HTTPGetMsg(RawBuff& readdata);
 
 	// Assignment
 	HTTPGetMsg& operator=(const HTTPGetMsg& that);
@@ -62,11 +62,10 @@ protected:
 	/***********/
 
 	// Parse and extract any UUEncoded message content
-	virtual void extractContent(RawBuff& readdata) throw(ParsingError);
+	virtual void extractContent(RawBuff& readdata);
 
 	// Attempt to parse headers from a raw byte-stream
-	virtual void parseHdrs(RawBuff& data, bool& eoh, std::string& hdrline)
-		throw(HTTPMsgParsingError);
+	virtual void parseHdrs(RawBuff& data, bool& eoh, std::string& hdrline);
 
 	// Pack/unpack payload data to/from a header string
 	void packPayload(const RawBuff& payload, std::stringstream& str);

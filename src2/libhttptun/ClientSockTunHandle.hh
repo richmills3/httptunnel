@@ -42,7 +42,7 @@ public:
 	ClientSockTunHandle& operator=(const ClientSockTunHandle& that);
 
 	// Accessors
-	Sock* getSock(void) const throw(TunnelError);
+	Sock* getSock(void) const;
 
 protected:
 

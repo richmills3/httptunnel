@@ -71,7 +71,7 @@ extern GlobalConfig* g_pConfig;
 
 
 // Construction/destruction
-ClientTunneler::ClientTunneler(Server* server) throw(TunnelError)
+ClientTunneler::ClientTunneler(Server* server)
 : Tunneler(server), m_tunParms(TestClientTunnel::getDefaultTunParms()),
   m_sockTunClient(0), m_oldTunParmsAge(OLD_TUN_PARMS_AGE)
 {
@@ -140,7 +140,7 @@ ClientTunnelParms ClientTunneler::getTunParms(void)
 
 
 // Get socket descriptor for client socket tunnel
-Sock* ClientTunneler::getSockTunSock(void) throw(TunnelError)
+Sock* ClientTunneler::getSockTunSock(void)
 {
 	MutexVar tmv(m_tunnelsMtx);
 
@@ -208,7 +208,6 @@ void ClientTunneler::setServerTesting(void)
 
 // Notification of a new socket connection
 void ClientTunneler::newConnectionArrived(Sock* insock)
-	throw(CommsError)
 {
 	DPRINTI("ClientTunneler::newConnectionArrived()");
 
@@ -372,7 +371,7 @@ void ClientTunneler::unviableTunnel(const TunnelID& tid)
 
 // Notification of new raw data arrival
 void ClientTunneler::rawDataArrived(unsigned int connID, const TunnelID& tid,
-	const RawBuff& raw) throw(LookupManagementError)
+	const RawBuff& raw)
 {
 	#ifdef DEBUG_TUN
 	std::stringstream nfo;
@@ -401,7 +400,7 @@ void ClientTunneler::rawDataArrived(unsigned int connID, const TunnelID& tid,
 
 
 // Notification of a new UDP 'connection'
-void ClientTunneler::newUDPConnectionArrived(Sock* insock) throw(CommsError)
+void ClientTunneler::newUDPConnectionArrived(Sock* insock)
 {
 	////////////////////////////////////////////////////////////////////
 	// We currently only support fixed UDP tunnelling, so if we already
@@ -465,7 +464,6 @@ void ClientTunneler::checkAckReceived(void)
 
 // Notification of new HTTP message arrival
 void ClientTunneler::messageArrived(unsigned int connID, HTTPMsg* msg)
-	throw(LookupManagementError)
 {
 	// Base class
 	Tunneler::messageArrived(connID, msg);
@@ -839,7 +837,7 @@ void ClientTunneler::authenticationFailed(unsigned int connID,
 // Setup config for required proxy/server authentication
 void ClientTunneler::setupProxyServerAuthConfig(const std::map<std::string,
 	std::vector<std::string> >& authDetails, AuthSettings* settings, unsigned int connID,
-	std::string tidStr) throw(AuthProcessingError)
+	std::string tidStr)
 {
 	// Pick authentication scheme
 	bool triedScheme = false;

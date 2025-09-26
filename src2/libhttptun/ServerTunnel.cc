@@ -207,7 +207,6 @@ void ServerTunnel::processTunnelMsg(HTTPMsg* msg, HTTPConnection* httpConn)
 
 // Create complete HTTP msg parameters for sending down tunnel - Caller hold mutex
 HTTPMsgParms* ServerTunnel::makeTunnelMsg(const HTTPMsgParms* recvd, bool retry)
-	throw(MemoryError)
 {
 	// Get basic parameters from base class
 	HTTPMsgParms* parms = Tunnel::makeTunnelMsg(recvd, retry);

@@ -455,7 +455,7 @@ int Utils::getHostByName(std::string addr, struct hostent* host,
 
 
 // Get address info
-AddrInfo Utils::getAddrInfo(std::string addr) throw(AddrLookupError)
+AddrInfo Utils::getAddrInfo(std::string addr)
 {
 	// Address info to populate & return
 	AddrInfo addressinfo(addr);

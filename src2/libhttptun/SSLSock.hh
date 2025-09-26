@@ -37,27 +37,27 @@ namespace HTTPTunnel {
 class SSLSock : public Sock {
 public:
 	// Construction/destruction
-	SSLSock(bool blocking = false) throw(SockError);
-	SSLSock(std::string cert, std::string key, bool blocking = false) throw(SockError);
-	SSLSock(int fd, std::string cliAddr, BIO* sbio, SSL* ssl) throw(SockError);
+	SSLSock(bool blocking = false);
+	SSLSock(std::string cert, std::string key, bool blocking = false);
+	SSLSock(int fd, std::string cliAddr, BIO* sbio, SSL* ssl);
 	virtual ~SSLSock();
 
 	// Utilities
-	virtual void newConnection(Tunneler* tunneler) throw(SockError);
-	virtual void listen(void) throw(SockError);
-	virtual Sock* accept(void) throw(SockError);
-	virtual void connect(IPAddr& ipaddr) throw(SockError, CommsError);
-	virtual int read(unsigned char* buff, size_t buffSize) throw(SockError, CommsError);
-	virtual int write(const unsigned char* buff, size_t buffSize) throw(SockError, CommsError);
-	virtual void getConnectResult(bool& resultAvailable, bool& connected) throw(SockError);
-	virtual void bind(IPAddr& ipaddr) throw(SockError);
+	virtual void newConnection(Tunneler* tunneler);
+	virtual void listen(void);
+	virtual Sock* accept(void);
+	virtual void connect(IPAddr& ipaddr);
+	virtual int read(unsigned char* buff, size_t buffSize);
+	virtual int write(const unsigned char* buff, size_t buffSize);
+	virtual void getConnectResult(bool& resultAvailable, bool& connected);
+	virtual void bind(IPAddr& ipaddr);
 
-	virtual bool pollRead(int timeout, bool& err, bool& hup) throw(SockError);
-	virtual bool pollWrite(int timeout, bool& err) throw(SockError);
+	virtual bool pollRead(int timeout, bool& err, bool& hup);
+	virtual bool pollWrite(int timeout, bool& err);
 
 	// Initialise/close SSL library
-	static void initSSL(void) throw(CommsError);
-	static void shutdownSSL(void) throw(CommsError);
+	static void initSSL(void);
+	static void shutdownSSL(void);
 
 
 protected:
@@ -67,10 +67,10 @@ protected:
 	/***********/
 
 	// Close SSL session
-	virtual void close(void) throw(SockError);
+	virtual void close(void);
 
 	// Setup blocking/nonblocking mode
-	virtual void blocknonblock(void) throw(SockError);
+	virtual void blocknonblock(void);
 
 
 private:
@@ -131,10 +131,10 @@ unsigned long pthreadsThreadId(void);
 namespace HTTPTunnel {
 class SSLSock : public TCPSock {
 public:
-	SSLSock() throw(SockError) {}
-	SSLSock(std::string cert, std::string key) throw(SockError) {}
-	static void initSSL(void) throw(CommsError) {}
-	static void shutdownSSL(void) throw(CommsError) {}
+	SSLSock() {}
+	SSLSock(std::string cert, std::string key) {}
+	static void initSSL(void) {}
+	static void shutdownSSL(void) {}
 };
 }  // namespace
 #endif	// Using SSL

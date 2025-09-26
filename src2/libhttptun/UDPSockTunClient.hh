@@ -34,7 +34,7 @@ namespace HTTPTunnel {
 class UDPSockTunClient : public SockTunClient {
 public:
 	// Construction/destruction
-	UDPSockTunClient(IPAddr& addr) throw(TunnelError);
+	UDPSockTunClient(IPAddr& addr);
 	virtual ~UDPSockTunClient();
 
 protected:

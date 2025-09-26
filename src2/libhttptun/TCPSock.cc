@@ -42,12 +42,12 @@ extern Logger* g_pLogger;
 
 
 // Construction/destruction
-TCPSock::TCPSock(bool blocking) throw(SockError)
+TCPSock::TCPSock(bool blocking)
 : Sock(blocking)
 {
 }
 
-TCPSock::TCPSock(int fd, std::string cliAddr) throw(SockError)
+TCPSock::TCPSock(int fd, std::string cliAddr)
 : Sock(fd, cliAddr)
 {
 	// Set non-blocking
@@ -76,7 +76,7 @@ TCPSock::~TCPSock()
 
 
 // Wait for a new incoming TCP connection
-void TCPSock::newConnection(Tunneler* tunneler) throw(SockError)
+void TCPSock::newConnection(Tunneler* tunneler)
 {
 	MutexVar mv(m_mtx);
 
@@ -98,7 +98,7 @@ void TCPSock::newConnection(Tunneler* tunneler) throw(SockError)
 
 
 // Set socket listening
-void TCPSock::listen(void) throw(SockError)
+void TCPSock::listen(void)
 {
 	MutexVar mv(m_mtx);
 
@@ -109,7 +109,7 @@ void TCPSock::listen(void) throw(SockError)
 
 
 // Wait for a new incoming connection
-Sock* TCPSock::accept(void) throw(SockError)
+Sock* TCPSock::accept(void)
 {
 	MutexVar mv(m_mtx);
 
@@ -131,7 +131,7 @@ Sock* TCPSock::accept(void) throw(SockError)
 
 
 // Establish connection out
-void TCPSock::connect(IPAddr& ipaddr) throw(SockError, CommsError)
+void TCPSock::connect(IPAddr& ipaddr)
 {
 	// Create underlying socket
 	createSockFD(ipaddr, SOCK_STREAM);
@@ -173,7 +173,6 @@ void TCPSock::connect(IPAddr& ipaddr) throw(SockError, CommsError)
 
 // Read from socket
 int TCPSock::read(unsigned char* buff, size_t buffSize)
-	throw(SockError, CommsError)
 {
 	MutexVar mv(m_mtx);
 
@@ -197,7 +196,6 @@ again:
 
 // Write to socket
 int TCPSock::write(const unsigned char* buff, size_t buffSize)
-	throw(SockError, CommsError)
 {
 	MutexVar mv(m_mtx);
 
@@ -217,7 +215,6 @@ again:
 
 // Get the result of a non-blocking connect attempt
 void TCPSock::getConnectResult(bool& resultAvailable, bool& connected)
-	throw(SockError)
 {
 	MutexVar mv(m_mtx);
 
@@ -241,7 +238,7 @@ void TCPSock::getConnectResult(bool& resultAvailable, bool& connected)
 
 
 // Bind socket to an address
-void TCPSock::bind(IPAddr& ipaddr) throw(SockError)
+void TCPSock::bind(IPAddr& ipaddr)
 {
 	// Create underlying socket
 	createSockFD(ipaddr, SOCK_STREAM);

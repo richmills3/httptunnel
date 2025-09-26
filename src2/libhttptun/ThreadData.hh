@@ -31,14 +31,14 @@ namespace HTTPTunnel {
 template<class T> class ThreadData {
 public:
 	// Construction/destruction
-	ThreadData() throw(ThreadDataError);
+	ThreadData();
 	~ThreadData();
 
 	// Conversion to T
 	operator T() const;
 
 	// Set the thread specific data value
-	void operator=(const T& val) throw(ThreadDataError);
+	void operator=(const T& val);
 
 	// Free any thread specific data held for the current thread
 	void free(void);

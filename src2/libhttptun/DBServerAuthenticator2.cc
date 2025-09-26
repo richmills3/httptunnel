@@ -47,7 +47,7 @@ extern GlobalConfig* g_pConfig;
 
 
 // Construction/destruction
-DBServerAuthenticator::DBServerAuthenticator() throw(AuthError)
+DBServerAuthenticator::DBServerAuthenticator()
 : ServerAuthenticator(), m_dbConnection(0), m_dbConnLastUsed(0), m_threadMgr(),
   m_dbThread(0), m_shutDown(false)
 {
@@ -395,7 +395,7 @@ void DBServerAuthenticator::logCloseTunnel(ServerTunnel* tun)
 
 
 // Create connection to database
-void DBServerAuthenticator::dbConnect(void) throw(DBServerAuthError)
+void DBServerAuthenticator::dbConnect(void)
 {
 	MutexVar mv(m_mtx);
 
@@ -423,7 +423,7 @@ void DBServerAuthenticator::dbConnect(void) throw(DBServerAuthError)
 }
 
 // Check whether to reconnect to database
-void DBServerAuthenticator::dbCheckConnection(bool connect) throw(DBServerAuthError)
+void DBServerAuthenticator::dbCheckConnection(bool connect)
 {
 	MutexVar mv(m_mtx);
 
@@ -482,7 +482,7 @@ void DBServerAuthenticator::dbClose(void)
 
 
 // Get a query object for the database - Caller holds mutex
-mysqlpp::Query DBServerAuthenticator::getQuery(void) throw(DBServerAuthError)
+mysqlpp::Query DBServerAuthenticator::getQuery(void)
 {
 	// Check connection to database is up
 	dbCheckConnection(true);
@@ -495,7 +495,6 @@ mysqlpp::Query DBServerAuthenticator::getQuery(void) throw(DBServerAuthError)
 
 // Get user details from database - Caller holds mutex
 DBUserDetails DBServerAuthenticator::getDBUserDetails(std::string name)
-	throw(DBServerAuthError)
 {
 	DBUserDetails details;
 

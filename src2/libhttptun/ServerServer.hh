@@ -35,7 +35,7 @@ class ServerSideConfig;
 class ServerServer : public Server {
 public:
 	// Construction/destruction
-	ServerServer(ServerSideConfig* serverConfig) throw(TunnelError);
+	ServerServer(ServerSideConfig* serverConfig);
 	virtual ~ServerServer();
 
 protected:

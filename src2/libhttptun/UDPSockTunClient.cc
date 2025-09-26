@@ -37,7 +37,7 @@ extern Logger* g_pLogger;
 
 
 // Construction/destruction
-UDPSockTunClient::UDPSockTunClient(IPAddr& addr) throw(TunnelError)
+UDPSockTunClient::UDPSockTunClient(IPAddr& addr)
 : SockTunClient()
 {
 	DPRINTV("UDPSockTunClient::UDPSockTunClient()");

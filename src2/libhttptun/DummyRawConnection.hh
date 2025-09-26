@@ -42,8 +42,8 @@ public:
 	/*************/
 
 	// Dummy reading/writing
-	virtual void read(void) throw(CommsError);
-	virtual void write(MsgParms* parms) throw(CommsError);
+	virtual void read(void);
+	virtual void write(MsgParms* parms);
 
 
 protected:

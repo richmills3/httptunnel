@@ -36,14 +36,14 @@ class Payload {
 public:
 	// Construction/destruction
 	Payload();
-	Payload(SeqNo seqNo, const RawBuff& payload, bool split) throw(MemoryError);
+	Payload(SeqNo seqNo, const RawBuff& payload, bool split);
 	Payload(SeqNo seqNo, const RawBuff& payload, unsigned int length,
-		bool split) throw(MemoryError);
-	Payload(const Payload& that) throw(MemoryError);
+		bool split);
+	Payload(const Payload& that);
 	~Payload();
 
 	// Assignment
-	Payload& operator=(const Payload& that) throw(MemoryError);
+	Payload& operator=(const Payload& that);
 
 	// Operators
 	bool operator<(const Payload& that) const;

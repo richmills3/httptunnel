@@ -94,7 +94,7 @@ HTTPGetMsg::~HTTPGetMsg()
 }
 
 // Construction from a raw read data stream
-HTTPGetMsg::HTTPGetMsg(RawBuff& readdata) throw(HTTPMsgParsingError)
+HTTPGetMsg::HTTPGetMsg(RawBuff& readdata)
 : HTTPRequestMsg(), m_uuData(), m_repUULen(0)
 {
 	/* Look for basic components of GET message header -
@@ -217,7 +217,7 @@ HTTPGetMsg& HTTPGetMsg::operator=(const HTTPGetMsg& that)
 
 
 // Parse and extract any message content
-void HTTPGetMsg::extractContent(RawBuff& readdata) throw(ParsingError)
+void HTTPGetMsg::extractContent(RawBuff& readdata)
 {
 	DPRINTV("HTTPGetMsg::extractContent()");
 
@@ -257,7 +257,6 @@ void HTTPGetMsg::extractContent(RawBuff& readdata) throw(ParsingError)
 
 // Attempt to parse headers from a raw byte-stream
 void HTTPGetMsg::parseHdrs(RawBuff& data, bool& eoh, std::string& hdrline)
-	throw(HTTPMsgParsingError)
 {
 	/* Look for any GET headers - everything else is handled elsehere */
 

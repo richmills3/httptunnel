@@ -41,7 +41,7 @@ class SOCKSConnection;
 class SOCKSClientTunneler : public ClientTunneler {
 public:
 	// Construction/destruction
-	SOCKSClientTunneler(Server* server) throw(TunnelError);
+	SOCKSClientTunneler(Server* server);
 	virtual ~SOCKSClientTunneler();
 
 
@@ -50,7 +50,7 @@ public:
 	/**********/
 
 	// Notification of a new socket connection
-	virtual void newConnectionArrived(Sock* insock) throw(CommsError);
+	virtual void newConnectionArrived(Sock* insock);
 
 	// Notification that a connection has changed state
 	virtual void connectionStateChange(unsigned int connID,

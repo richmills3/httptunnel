@@ -33,7 +33,7 @@ namespace HTTPTunnel {
 
 
 // Construction/destruction
-ClientServer::ClientServer(ClientSideConfig* clientConfig) throw(TunnelError)
+ClientServer::ClientServer(ClientSideConfig* clientConfig)
 : Server(clientConfig)
 {
 	DPRINTV("ClientServer::ClientServer()");
@@ -89,7 +89,7 @@ ClientServer::~ClientServer()
 
 
 // Get socket descriptor for socket tunnel
-Sock* ClientServer::getSockTunSock(void) throw(TunnelError)
+Sock* ClientServer::getSockTunSock(void)
 {
 	MutexVar mv(m_mtx);
 

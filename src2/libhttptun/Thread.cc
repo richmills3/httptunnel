@@ -29,7 +29,7 @@
 namespace HTTPTunnel {
 
 // Construction/destruction
-Thread::Thread(ThreadManager* manager, Callback& cbf) throw(ThreadError)
+Thread::Thread(ThreadManager* manager, Callback& cbf)
 : m_manager(manager), m_callback(cbf.clone()), m_thread(0), m_sleepCond()
 {
 	#ifdef DEBUG_THREADS

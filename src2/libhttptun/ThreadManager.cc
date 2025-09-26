@@ -67,7 +67,7 @@ void ThreadDetails::setThread(Thread* thread)
 
 
 // Construction/Destruction
-ThreadManager::ThreadManager() throw(MutexError)
+ThreadManager::ThreadManager()
 : m_active(true), m_threadDetails(), m_mtx(), m_cv_thread_finished()
 {
 	#ifdef DEBUG_THREADS
@@ -91,7 +91,7 @@ ThreadManager::~ThreadManager()
 
 
 // Create a new thread and add it to the pool
-Thread* ThreadManager::newThread(Callback& callBack) throw(ThreadError)
+Thread* ThreadManager::newThread(Callback& callBack)
 {
 	#ifdef DEBUG_THREADS
 	std::cerr << "ThreadManager::newThread()" << std::endl;

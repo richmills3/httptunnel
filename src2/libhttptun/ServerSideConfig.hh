@@ -48,11 +48,11 @@ public:
 		IPAddr listenIP, std::string firewallIPs, std::string firewallPorts, bool auth,
 		std::map<std::string, std::string> &passwds,
 		std::map<std::string, unsigned int> &tunnelnos,
-		std::map<std::string, unsigned int> &bandwidths) throw(AuthError);
+		std::map<std::string, unsigned int> &bandwidths);
 	#else
 	ServerSideConfig(bool ssl, bool sockTun, std::string cert, std::string certKey,
 		IPAddr listenIP, std::string firewallIPs, std::string firewallPorts, bool auth)
-		throw(AuthError);
+;
 	#endif
 
 	virtual ~ServerSideConfig();
@@ -87,7 +87,7 @@ public:
 	/************/
 
 	// Turn authentication on/off
-	void setAuthenticate(bool auth) throw(AuthError);
+	void setAuthenticate(bool auth);
 
 	// Set user callback
 	void setUserCallback(const SockTunCallback* cb);
@@ -101,7 +101,7 @@ public:
 	virtual void serialize(std::ofstream& file);
 
 	// Create authenticator
-	void createAuthenticator(void) throw(AuthError);
+	void createAuthenticator(void);
 
 
 protected:

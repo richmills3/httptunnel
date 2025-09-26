@@ -45,7 +45,7 @@ public:
 
 	// Mutators
 	void setTunnelID(const TunnelID& tid);
-	void tunnelConnected(bool tunOk) throw(CommsError);
+	void tunnelConnected(bool tunOk);
 
 
 protected:

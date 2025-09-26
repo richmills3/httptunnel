@@ -80,7 +80,7 @@ OptionsParser::~OptionsParser()
 
 
 // Parse the contents of a config file
-void OptionsParser::parseCfgFile(const char* name) throw(ConfigError)
+void OptionsParser::parseCfgFile(const char* name)
 {
 	// Open file
 	std::ifstream file(name);
@@ -149,7 +149,7 @@ void OptionsParser::parseCfgFile(const char* name) throw(ConfigError)
 
 
 // Parse some config blob
-void OptionsParser::parseBlob(const ConfigBlob& blob) throw(ConfigError)
+void OptionsParser::parseBlob(const ConfigBlob& blob)
 {
 	// Get details from blob
 	std::string blobType = blob.getType();
@@ -188,7 +188,7 @@ void OptionsParser::parseBlob(const ConfigBlob& blob) throw(ConfigError)
 
 
 // Create default config file
-void OptionsParser::createDefaultConfigFile(const char* name) throw(ConfigError)
+void OptionsParser::createDefaultConfigFile(const char* name)
 {
 	// Open file
 	std::ofstream file(name);
@@ -241,7 +241,6 @@ void OptionsParser::createDefaultConfigFile(const char* name) throw(ConfigError)
 
 // Check and get numeric value
 unsigned int OptionsParser::getNumeric(const std::string& from, std::string err) const
-	throw(ConfigError)
 {
 	if(isNumeric(from)) {
 		return atoi(from.c_str());
@@ -269,7 +268,7 @@ bool OptionsParser::isNumeric(const std::string& str) const
 
 
 // Parse global section line
-void OptionsParser::parseGlobal(std::string line) throw(ConfigError)
+void OptionsParser::parseGlobal(std::string line)
 {
 	bool ok = false;
 
@@ -319,7 +318,7 @@ void OptionsParser::parseGlobal(std::string line) throw(ConfigError)
 }
 
 // Parse client section line
-void OptionsParser::parseClient(std::string line) throw(ConfigError)
+void OptionsParser::parseClient(std::string line)
 {
 	bool ok = false;
 
@@ -454,7 +453,7 @@ void OptionsParser::parseClient(std::string line) throw(ConfigError)
 }
 
 // Parse server section line
-void OptionsParser::parseServer(std::string line) throw(ConfigError)
+void OptionsParser::parseServer(std::string line)
 {
 	bool ok = false;
 
@@ -554,7 +553,6 @@ void OptionsParser::parseServer(std::string line) throw(ConfigError)
 
 // Use parsed options for a section to create runtime config
 void OptionsParser::sectionFinished(bool global, bool client, bool server)
-	throw(ConfigError)
 {
 	// What section has finished?
 	if(global) {

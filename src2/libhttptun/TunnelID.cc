@@ -56,7 +56,7 @@ TunnelID::TunnelID(ClientSideConfig* cfg)
 {
 }
 
-TunnelID::TunnelID(std::string id) throw(InvalidTunnelID, InvalidTunnelerID)
+TunnelID::TunnelID(std::string id)
 : m_id(0), m_cliProcID(0), m_tunnelerID(id)
 {
 	// Split composite ID

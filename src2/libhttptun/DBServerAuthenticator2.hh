@@ -43,7 +43,7 @@ class ServerTunnel;
 class DBServerAuthenticator : public ServerAuthenticator {
 public:
 	// Construction/destruction
-	DBServerAuthenticator() throw(AuthError);
+	DBServerAuthenticator();
 	virtual ~DBServerAuthenticator();
 
 
@@ -89,15 +89,15 @@ private:
 	/***********/
 
 	// Manage connection to database
-	void dbConnect(void) throw(DBServerAuthError);
-	void dbCheckConnection(bool connect) throw(DBServerAuthError);
+	void dbConnect(void);
+	void dbCheckConnection(bool connect);
 	void dbClose(void);
 
 	// Get a query object for the database
-	mysqlpp::Query getQuery(void) throw(DBServerAuthError);
+	mysqlpp::Query getQuery(void);
 
 	// Get user details from database
-	DBUserDetails getDBUserDetails(std::string name) throw(DBServerAuthError);
+	DBUserDetails getDBUserDetails(std::string name);
 
 	// Periodic database update thread
 	void dbThread(void);

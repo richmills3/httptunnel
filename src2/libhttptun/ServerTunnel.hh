@@ -80,8 +80,7 @@ protected:
 	/***********/
 
 	// Create a new payload msg for sending down the tunnel
-	virtual HTTPMsgParms* makeTunnelMsg(const HTTPMsgParms* recvd, bool retry)
-		throw(MemoryError);
+	virtual HTTPMsgParms* makeTunnelMsg(const HTTPMsgParms* recvd, bool retry);
 
 	// Record that we've sent a new tunnel msg
 	virtual void sentNewTunnelMsg(HTTPConnection* conn, HTTPMsgParms* msgParms);

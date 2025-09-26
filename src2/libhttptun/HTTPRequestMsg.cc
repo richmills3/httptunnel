@@ -115,7 +115,7 @@ std::string HTTPRequestMsg::getStartLine(void) const
 
 // Attempt to parse headers from a raw byte-stream
 void HTTPRequestMsg::parseHdrs(RawBuff& data, bool& eoh, std::string& hdrline)
-	throw(HTTPMsgParsingError)
+
 {
 	bool ok = true;
 	eoh = false;

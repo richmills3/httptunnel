@@ -38,7 +38,7 @@ class ServerAuthSettings;
 class ServerAuthenticator : public Authenticator {
 public:
 	// Construction/destruction
-	ServerAuthenticator() throw(AuthError);
+	ServerAuthenticator();
 	virtual ~ServerAuthenticator();
 
 

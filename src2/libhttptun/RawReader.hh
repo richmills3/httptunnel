@@ -56,8 +56,7 @@ protected:
 	/***********/
 
 	// Process some newly read raw data
-	virtual void processData(const unsigned char* data, unsigned int length)
-		throw(ReadError);
+	virtual void processData(const unsigned char* data, unsigned int length);
 
 
 	/********/

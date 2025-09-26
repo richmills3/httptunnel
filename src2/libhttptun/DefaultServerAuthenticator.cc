@@ -36,7 +36,7 @@ extern Logger* g_pLogger;
 
 
 // Construction/destruction
-DefaultServerAuthenticator::DefaultServerAuthenticator() throw(AuthError)
+DefaultServerAuthenticator::DefaultServerAuthenticator()
 : ServerAuthenticator()
 {
 	DPRINTV("DefaultServerAuthenticator::DefaultServerAuthenticator()");

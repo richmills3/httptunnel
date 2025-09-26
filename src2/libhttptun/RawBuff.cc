@@ -43,7 +43,7 @@ RawBuff::RawBuff()
 {
 }
 
-RawBuff::RawBuff(unsigned int length, bool zero) throw(MemoryError)
+RawBuff::RawBuff(unsigned int length, bool zero)
 : m_data(0), m_length(0)
 {
 	if(length) {
@@ -59,7 +59,7 @@ RawBuff::RawBuff(unsigned int length, bool zero) throw(MemoryError)
 	}
 }
 
-RawBuff::RawBuff(const unsigned char* data, unsigned int length) throw(MemoryError)
+RawBuff::RawBuff(const unsigned char* data, unsigned int length)
 : m_data(0), m_length(0)
 {
 	if(length) {
@@ -73,7 +73,7 @@ RawBuff::RawBuff(const unsigned char* data, unsigned int length) throw(MemoryErr
 	}
 }
 
-RawBuff::RawBuff(std::string& data) throw(MemoryError)
+RawBuff::RawBuff(std::string& data)
 : m_data(0), m_length(0)
 {
 	const char* rawdata = data.c_str();
@@ -90,7 +90,7 @@ RawBuff::RawBuff(std::string& data) throw(MemoryError)
 	}
 }
 
-RawBuff::RawBuff(const std::vector<unsigned char>& data) throw(MemoryError)
+RawBuff::RawBuff(const std::vector<unsigned char>& data)
 : m_data(0), m_length(0)
 {
 	if(data.size()) {
@@ -104,7 +104,7 @@ RawBuff::RawBuff(const std::vector<unsigned char>& data) throw(MemoryError)
 	}
 }
 
-RawBuff::RawBuff(const RawBuff& that) throw(MemoryError)
+RawBuff::RawBuff(const RawBuff& that)
 : m_data(0), m_length(0)
 {
 	if(that.m_length) {
@@ -118,7 +118,7 @@ RawBuff::RawBuff(const RawBuff& that) throw(MemoryError)
 	}
 }
 
-RawBuff::RawBuff(const RawBuff& that, unsigned int length) throw(MemoryError)
+RawBuff::RawBuff(const RawBuff& that, unsigned int length)
 : m_data(0), m_length(0)
 {
 	// Range check
@@ -144,7 +144,7 @@ RawBuff::~RawBuff()
 
 
 // Assignment operators
-RawBuff& RawBuff::operator=(const RawBuff& that) throw(MemoryError)
+RawBuff& RawBuff::operator=(const RawBuff& that)
 {
 	// Self assignment?
 	if(this != &that) {
@@ -163,7 +163,7 @@ RawBuff& RawBuff::operator=(const RawBuff& that) throw(MemoryError)
 	return *this;
 }
 
-RawBuff& RawBuff::operator=(const std::vector<unsigned char>& that) throw(MemoryError)
+RawBuff& RawBuff::operator=(const std::vector<unsigned char>& that)
 {
 	// Free any existing data
 	clear();
@@ -246,7 +246,7 @@ void RawBuff::clear(void)
 }
 
 // Erase some number of bytes from the start of our data
-void RawBuff::erase(unsigned int length) throw(MemoryError)
+void RawBuff::erase(unsigned int length)
 {
 	// Do nothing?
 	if(length == 0)
@@ -267,7 +267,7 @@ void RawBuff::erase(unsigned int length) throw(MemoryError)
 }
 
 // Erase everything from the start of our data to some position
-void RawBuff::erase(const unsigned char* end) throw(MemoryError)
+void RawBuff::erase(const unsigned char* end)
 {
 	// Check pointer is within our data buffer
 	if(end < begin() || end > this->end())
@@ -289,7 +289,7 @@ void RawBuff::erase(const unsigned char* end) throw(MemoryError)
 
 
 // Erase whitespace from our start
-void RawBuff::eraseWS(void) throw(MemoryError)
+void RawBuff::eraseWS(void)
 {
 	// Calculate number of whitespace chars are at our start
 	unsigned int wsCount = 0;
@@ -308,7 +308,6 @@ void RawBuff::eraseWS(void) throw(MemoryError)
 
 // Append some data
 void RawBuff::append(const void* data, unsigned int length)
-	throw(MemoryError)
 {
 	const unsigned char* ucdata = (const unsigned char*)(data);
 
@@ -326,20 +325,19 @@ void RawBuff::append(const void* data, unsigned int length)
 	}
 }
 
-void RawBuff::append(std::string data) throw(MemoryError)
+void RawBuff::append(std::string data)
 {
 	// Append string data
 	append(data.c_str(), data.size());
 }
 
-void RawBuff::append(const std::vector<unsigned char>& data) throw(MemoryError)
+void RawBuff::append(const std::vector<unsigned char>& data)
 {
 	// Append all data
 	append(data, data.size());
 }
 
 void RawBuff::append(const std::vector<unsigned char>& data, unsigned int length)
-	throw(MemoryError)
 {
 	// Range check
 	if(length > data.size())
@@ -360,13 +358,13 @@ void RawBuff::append(const std::vector<unsigned char>& data, unsigned int length
 	}
 }
 
-void RawBuff::append(const RawBuff& data) throw(MemoryError)
+void RawBuff::append(const RawBuff& data)
 {
 	// Append all data
 	append(data, data.getLength());
 }
 
-void RawBuff::append(const RawBuff& data, unsigned int length) throw(MemoryError)
+void RawBuff::append(const RawBuff& data, unsigned int length)
 {
 	// Range check
 	if(length > data.m_length)
@@ -386,7 +384,7 @@ void RawBuff::append(const RawBuff& data, unsigned int length) throw(MemoryError
 	}
 }
 
-void RawBuff::append(unsigned char data) throw(MemoryError)
+void RawBuff::append(unsigned char data)
 {
 	// Realloc extra buffer space
 	m_data = (unsigned char*)realloc(m_data, m_length + 1);
@@ -402,13 +400,13 @@ void RawBuff::append(unsigned char data) throw(MemoryError)
 
 
 // Prepend some data
-void RawBuff::prepend(const RawBuff& data) throw(MemoryError)
+void RawBuff::prepend(const RawBuff& data)
 {
 	// Prepend all data
 	prepend(data, data.getLength());
 }
 
-void RawBuff::prepend(const RawBuff& data, unsigned int length) throw(MemoryError)
+void RawBuff::prepend(const RawBuff& data, unsigned int length)
 {
 	// Range check
 	if(length > data.m_length)
@@ -524,7 +522,7 @@ void RawBuff::uuencode(unsigned int& length, std::string& res) const
 }
 
 // Uudecode some string into ourselves
-void RawBuff::uudecode(std::string& uuencoded) throw(MemoryError)
+void RawBuff::uudecode(std::string& uuencoded)
 {
 	*this = Utils::ModBase64Decode(uuencoded);
 }
@@ -563,7 +561,6 @@ std::string RawBuff::toString(unsigned int& length) const
 
 // Replace our data with something new
 void RawBuff::replace(const void* data, unsigned int length)
-	throw(MemoryError)
 {
 	// Copy new data
 	unsigned char* newData = (unsigned char*)malloc(length);

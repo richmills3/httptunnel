@@ -86,7 +86,7 @@ RawConnection::~RawConnection()
 
 // Prepare for a connect attempt to be made to the server
 void RawConnection::connectAttempt(const IPAddr& addr, Enums::Protocol prot,
-	bool ssl) throw(ConnectError)
+	bool ssl)
 {
 	// Check to see if connection is allowed
 	if(!m_tunneler->getServerSideConfigMutable()->getFirewall()->isAllowed(

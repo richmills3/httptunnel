@@ -37,7 +37,7 @@ extern Logger* g_pLogger;
 
 
 // Construction/destruction
-SockTunServer::SockTunServer(const SockTunCallback* userCallback) throw(TunnelError)
+SockTunServer::SockTunServer(const SockTunCallback* userCallback)
 : m_mtx(), m_sock(0), m_prot(Enums::TCP), m_listenIP("127.0.0.1", 0),
   m_userCallback(userCallback->clone()), m_thread(0), m_shutDown(false)
 {

@@ -39,8 +39,8 @@ class Tunneler;
 class Sock {
 public:
 	// Construction/destruction
-	Sock(bool blocking) throw(SockError);
-	Sock(int fd, std::string cliAddr) throw(SockError);
+	Sock(bool blocking);
+	Sock(int fd, std::string cliAddr);
 	virtual ~Sock();
 
 	// Accessors
@@ -48,21 +48,21 @@ public:
 	int getFD(void) const;
 
 	// Mutators
-	int release(void) throw(SockError);
-	void setBlocking(bool blocking) throw(SockError);
+	int release(void);
+	void setBlocking(bool blocking);
 
 	// Utilities
-	virtual void newConnection(Tunneler* tunneler) throw(SockError) = 0;
-	virtual void listen(void) throw(SockError) = 0;
-	virtual Sock* accept(void) throw(SockError) = 0;
-	virtual void connect(IPAddr& ipaddr) throw(SockError, CommsError) = 0;
-	virtual int read(unsigned char* buff, size_t buffSize) throw(SockError, CommsError) = 0;
-	virtual int write(const unsigned char* buff, size_t buffSize) throw(SockError, CommsError) = 0;
-	virtual void getConnectResult(bool& resultAvailable, bool& connected) throw(SockError) = 0;
+	virtual void newConnection(Tunneler* tunneler) = 0;
+	virtual void listen(void) = 0;
+	virtual Sock* accept(void) = 0;
+	virtual void connect(IPAddr& ipaddr) = 0;
+	virtual int read(unsigned char* buff, size_t buffSize) = 0;
+	virtual int write(const unsigned char* buff, size_t buffSize) = 0;
+	virtual void getConnectResult(bool& resultAvailable, bool& connected) = 0;
 
-	virtual void bind(IPAddr& ipaddr) throw(SockError);
-	virtual bool pollRead(int timeout, bool& err, bool& hup) throw(SockError);
-	virtual bool pollWrite(int timeout, bool& err) throw(SockError);
+	virtual void bind(IPAddr& ipaddr);
+	virtual bool pollRead(int timeout, bool& err, bool& hup);
+	virtual bool pollWrite(int timeout, bool& err);
 
 
 protected:
@@ -72,19 +72,19 @@ protected:
 	/***********/
 
 	// Create socket descriptor for use with some address
-	void createSockFD(const IPAddr& addr, int type) throw(SockError);
+	void createSockFD(const IPAddr& addr, int type);
 
 	// Close our socket descriptor
-	virtual void close(void) throw(SockError);
+	virtual void close(void);
 
 	// Setup blocking/nonblocking mode
-	virtual void blocknonblock(void) throw(SockError);
+	virtual void blocknonblock(void);
 
 	// Get/set socket options
 	template<class T>
-	void getSockOpt(int level, int optname, T& optres) throw(SockError);
+	void getSockOpt(int level, int optname, T& optres);
 	template<class T>
-	void setSockOpt(int level, int optname, T& optval) throw(SockError);
+	void setSockOpt(int level, int optname, T& optval);
 
 
 	/********/

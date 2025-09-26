@@ -343,12 +343,10 @@ protected:
 	/***********/
 
 	// Create a new payload msg for sending down the tunnel
-	virtual HTTPMsgParms* makeTunnelMsg(const HTTPMsgParms* recvd, bool retry)
-		throw(MemoryError);
+	virtual HTTPMsgParms* makeTunnelMsg(const HTTPMsgParms* recvd, bool retry);
 
 	// Create payload for tunneled msg to send to the destination
-	virtual void makeTunnelPayload(RawBuff& data, bool& split, unsigned int max)
-		throw(MemoryError);
+	virtual void makeTunnelPayload(RawBuff& data, bool& split, unsigned int max);
 
 	// Record that we've sent a new tunnel msg
 	virtual void sentNewTunnelMsg(HTTPConnection* conn, HTTPMsgParms* msgParms) = 0;
@@ -391,7 +389,7 @@ protected:
 
 	// Handle resend of old msgs
 	void checkUnackedMgmtMsgs(void);
-	bool resendUnackedMsgs(Connection* conn) throw(ResendError);
+	bool resendUnackedMsgs(Connection* conn);
 	bool isMgmtMsg(const HTTPMsgParms* parms) const;
 
 	// Get tunnel state as string
@@ -531,7 +529,7 @@ private:
 	void sentTunnelPayload(HTTPMsgParms* parms);
 
 	// Handle raw data for sending to the destination
-	Payload* makeRawPayload(void) throw(MemoryError);
+	Payload* makeRawPayload(void);
 	void sentRawPayload(bool sentOk);
 
 	// Handle some received acknowledgements/non-acknowledgements
@@ -551,7 +549,7 @@ private:
 
 	// Send a tunnel msg with the given paramaters
 	void sendTunnelMsgWithParms(HTTPConnection* conn, HTTPMsgParms* parms)
-		throw(TunnelError);
+;
 
 	// Process received notification msgs
    void processRecvNotifs(const HTTPMsgParms* parms);

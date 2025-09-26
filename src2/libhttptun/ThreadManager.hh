@@ -59,11 +59,11 @@ class ThreadManager {
 
 public:
 	// Construction/Destruction
-	ThreadManager() throw(MutexError);
+	ThreadManager();
 	~ThreadManager();
 
 	// Thread management
-	Thread* newThread(Callback& callBack) throw(ThreadError);
+	Thread* newThread(Callback& callBack);
 	void shutdown(void);
 
 private:

@@ -41,7 +41,7 @@ extern Logger* g_pLogger;
 
 
 // Construction/destruction
-ServerAuthenticator::ServerAuthenticator() throw(AuthError)
+ServerAuthenticator::ServerAuthenticator()
 : Authenticator()
 {
 }

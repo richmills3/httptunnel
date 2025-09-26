@@ -179,7 +179,7 @@ void ClientTunnel::setUserAuthenticated(bool auth)
 
 // Create complete HTTP msg parameters for sending down tunnel - Caller hold mutex
 HTTPMsgParms* ClientTunnel::makeTunnelMsg(const HTTPMsgParms* recvd, bool retry)
-	throw(MemoryError)
+
 {
 	// Get basic parameters from base class
 	HTTPMsgParms* parms = Tunnel::makeTunnelMsg(recvd, retry);

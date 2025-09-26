@@ -79,7 +79,7 @@ unsigned int SOCKSReader::getDestPort(void) const
 
 
 // Notification of whether our tunnel connected ok
-void SOCKSReader::tunnelConnected(bool tunOk) throw(CommsError)
+void SOCKSReader::tunnelConnected(bool tunOk)
 {
 	// Are we waiting for this notification?
 	if(m_state == SOCKS_REQUEST_RSP) {
@@ -95,7 +95,6 @@ void SOCKSReader::tunnelConnected(bool tunOk) throw(CommsError)
 
 // Process some newly read SOCKS data
 void SOCKSReader::processData(const unsigned char* data, unsigned int length)
-	throw(ReadError)
 {
 	DPRINTV("SOCKSReader::processData()");
 
@@ -132,7 +131,6 @@ void SOCKSReader::processData(const unsigned char* data, unsigned int length)
 
 // Parse & respond to a SOCKS version message
 void SOCKSReader::socksVersion(const unsigned char* data, unsigned int length)
-	throw(ReadError)
 {
 	DPRINTV("SOCKSReader::socksVersion()");
 
@@ -305,7 +303,6 @@ void SOCKSReader::socksVersion(const unsigned char* data, unsigned int length)
 
 // Parse & respond to a SOCKS5 request message
 void SOCKSReader::socksRequestRcv(const unsigned char* data, unsigned int length)
-	throw(ReadError)
 {
 	DPRINTV("SOCKSReader::socksRequestRcv()");
 
@@ -398,7 +395,7 @@ void SOCKSReader::socksRequestRcv(const unsigned char* data, unsigned int length
 
 
 // Send back a SOCKS connect response message
-void SOCKSReader::socksRequestRsp(bool ok) throw(ReadError)
+void SOCKSReader::socksRequestRsp(bool ok)
 {
 	DPRINTV("SOCKSReader::socksRequestRsp()");
 
@@ -442,7 +439,7 @@ void SOCKSReader::socksRequestRsp(bool ok) throw(ReadError)
 
 
 // Send a SOCKS message - Caller holds mutex
-void SOCKSReader::socksSendMsg(unsigned char* msg, size_t len) throw(ReadError)
+void SOCKSReader::socksSendMsg(unsigned char* msg, size_t len)
 {
 	try {
 		// Build and send SOCKS msg
@@ -456,7 +453,7 @@ void SOCKSReader::socksSendMsg(unsigned char* msg, size_t len) throw(ReadError)
 }
 
 // Send a SOCKS message - Caller holds mutex
-void SOCKSReader::socksSendMsg(std::vector<unsigned char>& msg) throw(ReadError)
+void SOCKSReader::socksSendMsg(std::vector<unsigned char>& msg)
 {
 	try {
 		// Build and send SOCKS msg

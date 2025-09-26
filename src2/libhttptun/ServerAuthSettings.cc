@@ -60,7 +60,7 @@ ServerAuthSettings::~ServerAuthSettings()
 
 // Setup server side authentication settings
 void ServerAuthSettings::setServerSideAuth(AuthScheme scheme, std::string realm)
-	throw(AuthProcessingError)
+
 {
 	#ifdef DEBUG_TUN
 	std::stringstream dbg;

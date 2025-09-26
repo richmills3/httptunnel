@@ -70,7 +70,7 @@ RawWriter::~RawWriter()
 
 
 // Attempt to process some data to send out
-void RawWriter::processData(MsgParms* parms, RawBuff& out) throw(WriteError)
+void RawWriter::processData(MsgParms* parms, RawBuff& out)
 {
 	// Get data to process
 	const RawBuff& in = parms->getPayload()->getPayload();

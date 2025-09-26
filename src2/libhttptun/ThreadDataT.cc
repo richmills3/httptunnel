@@ -28,7 +28,7 @@ namespace HTTPTunnel {
 
 // Construction/destruction
 template<class T>
-ThreadData<T>::ThreadData() throw(ThreadDataError)
+ThreadData<T>::ThreadData()
 {
 	// Construct key
 	if(pthread_key_create(&m_key, 0) != 0)
@@ -58,7 +58,7 @@ ThreadData<T>::operator T() const
 
 // Set the thread specific data value
 template<class T>
-void ThreadData<T>::operator=(const T& val) throw(ThreadDataError)
+void ThreadData<T>::operator=(const T& val)
 {
 	// First check we don't already have a value
 	free();

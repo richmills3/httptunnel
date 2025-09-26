@@ -38,7 +38,7 @@ extern Logger* g_pLogger;
 
 
 // Construction/destruction
-TCPSockTunClient::TCPSockTunClient(IPAddr& addr) throw(TunnelError)
+TCPSockTunClient::TCPSockTunClient(IPAddr& addr)
 : SockTunClient()
 {
 	DPRINTV("TCPSockTunClient::TCPSockTunClient()");

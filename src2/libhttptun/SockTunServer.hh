@@ -39,7 +39,7 @@ class Sock;
 class SockTunServer {
 public:
 	// Construction/destruction
-	SockTunServer(const SockTunCallback* userCallback) throw(TunnelError);
+	SockTunServer(const SockTunCallback* userCallback);
 	virtual ~SockTunServer();
 
 	// Accessors

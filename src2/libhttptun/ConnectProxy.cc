@@ -118,7 +118,7 @@ void ConnectProxy::scheduleConnect(const Time& time)
 
 
 // Try to do the connect
-Sock* ConnectProxy::doConnect(void) throw(ConnectError)
+Sock* ConnectProxy::doConnect(void)
 {
 	MutexVar mv(m_mtx);
 
@@ -145,7 +145,7 @@ Sock* ConnectProxy::doConnect(void) throw(ConnectError)
 
 
 // Initiate a connect - Caller holds mutex
-Sock* ConnectProxy::initiateConnect(void) throw(ConnectError)
+Sock* ConnectProxy::initiateConnect(void)
 {
 	DPRINTV("ConnectProxy::initiateConnect()");
 
@@ -206,7 +206,7 @@ Sock* ConnectProxy::initiateConnect(void) throw(ConnectError)
 
 
 // Check whether an asynchronous connect has completed - Caller holds mutex
-Sock* ConnectProxy::checkAsyncConnect(void) throw(ConnectError)
+Sock* ConnectProxy::checkAsyncConnect(void)
 {
 	DPRINTV("ConnectProxy::checkAsyncConnect()");
 

@@ -40,7 +40,7 @@ extern Logger* g_pLogger;
 
 
 // Construction/destruction
-Authenticator::Authenticator() throw(AuthError)
+Authenticator::Authenticator()
 : m_mtx(), m_users(), m_defaultUserName("DefaultUser"), m_defaultAuthSettings(0)
 {
 	// Create server authentication settings
