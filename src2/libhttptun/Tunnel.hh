@@ -27,7 +27,6 @@
 
 #include <sys/time.h>
 #include <vector>
-#include <functional>
 #include <sstream>
 #include <time.h>
 #include "Mutex.hh"
@@ -127,7 +126,7 @@ public:
 	/**************/
 
 	// Determine whether connection is from left side
-	struct PredIsLeft : public std::unary_function<Connection*, bool> {
+	struct PredIsLeft {
 		PredIsLeft(Tunnel* tun) : m_tun(tun) {}
 		bool operator()(const Connection* const& c) {
 			return (m_tun->leftConnection(c));
@@ -136,7 +135,7 @@ public:
 	};
 
 	// Determine whether connection is from right side
-	struct PredIsRight : public std::unary_function<Connection*, bool> {
+	struct PredIsRight {
 		PredIsRight(Tunnel* tun) : m_tun(tun) {}
 		bool operator()(const Connection* const& c) {
 			return (m_tun->rightConnection(c));

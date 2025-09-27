@@ -23,6 +23,7 @@
  */
 
 #include <algorithm>
+#include <functional>
 #include <iostream>
 #include <sstream>
 #include "Enums.hh"
@@ -184,7 +185,7 @@ void Tunnel::SelConnectedConn::operator()(std::vector<Connection*>& sel, Tunnel*
 {
 	// Move all non-connected connections to the end of the list
 	std::vector<Connection*>::iterator end;
-	end = std::remove_if(sel.begin(), sel.end(), std::not1(Connection::PredConnected()));
+	end = std::remove_if(sel.begin(), sel.end(), std::not_fn(Connection::PredConnected()));
 	// Erase all non-connected connections
 	sel.erase(end, sel.end());
 }

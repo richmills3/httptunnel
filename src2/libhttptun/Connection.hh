@@ -29,7 +29,6 @@
 #include <sys/time.h>
 #include <string>
 #include <vector>
-#include <functional>
 #include <time.h>
 #include "Mutex.hh"
 #include "Exceptions.hh"
@@ -96,22 +95,19 @@ public:
 	/**************/
 
 	// Compare connection first connected times
-	struct PredConnectTime :
-	public std::binary_function<Connection*, Connection*, bool> {
+	struct PredConnectTime {
 		bool operator()(const Connection* const& c1, const Connection* const& c2)
 		const { return (c1->getFirstConnectTime() < c2->getFirstConnectTime()); }
 	};
 
 	// Compare connection IDs
-	struct PredID :
-	public std::binary_function<Connection*, Connection*, bool> {
+	struct PredID {
 		bool operator()(const Connection* const& c1, const Connection* const& c2)
 		const { return (c1->getID() < c2->getID()); }
 	};
 
 	// Determine whether a connection is connected
-	struct PredConnected :
-	public std::unary_function<Connection*, bool> {
+	struct PredConnected {
 		bool operator()(const Connection* const& c) const { return c->connected(); }
 	};
 

@@ -35,7 +35,7 @@ public:
 	virtual ~Callback();
 
 	// Assignment
-	virtual Callback& operator=(const Callback& that);
+	Callback& operator=(const Callback& that);
 
 	// Copy ourselves
 	virtual Callback* clone(void) = 0;
@@ -63,7 +63,7 @@ public:
 	virtual ~ZeroArgGlobalCallback();
 
 	// Assignment
-	virtual ZeroArgGlobalCallback& operator=(const ZeroArgGlobalCallback& that);
+	ZeroArgGlobalCallback& operator=(const ZeroArgGlobalCallback& that);
 
 	// Copy ourselves
 	virtual Callback* clone(void);
@@ -93,7 +93,7 @@ public:
 	virtual ~OneArgGlobalCallback();
 
 	// Assignment
-	virtual OneArgGlobalCallback& operator=(const OneArgGlobalCallback& that);
+	OneArgGlobalCallback& operator=(const OneArgGlobalCallback& that);
 
 	// Copy ourselves
 	virtual Callback* clone(void);
@@ -126,7 +126,7 @@ public:
 	virtual ~ZeroArgClassCallback();
 
 	// Assignment
-	virtual ZeroArgClassCallback& operator=(const ZeroArgClassCallback& that);
+	ZeroArgClassCallback& operator=(const ZeroArgClassCallback& that);
 
 	// Copy ourselves
 	virtual Callback* clone(void);

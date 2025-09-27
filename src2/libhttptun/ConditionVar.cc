@@ -46,8 +46,7 @@ ConditionVar::~ConditionVar()
    std::cerr << "ConditionVar::~ConditionVar()" << std::endl;
    #endif
 
-   if(pthread_cond_destroy(&m_condVar) != 0)
-      throw ConditionVarError("pthread_cond_destroy() failed");
+   pthread_cond_destroy(&m_condVar);
 }
 
 

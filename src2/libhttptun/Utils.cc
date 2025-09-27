@@ -130,9 +130,9 @@ std::string Utils::UUEncode(const std::string& src)
 	for(int i = 0; i < length; i += 3, ui += 4) {
 		if(i < length - 2) {
 			// Got 3 bytes to encode
-			register char a = src[i];
-			register char b = src[i + 1];
-			register char c = src[i + 2];
+			char a = src[i];
+			char b = src[i + 1];
+			char c = src[i + 2];
 			uue[ui] = ((a >> 2) & 0x3F) + 35;
 			uue[ui + 1] = (((a << 4) | ((b >> 4) & 0x0F)) & 0x3F) + 35;
 			uue[ui + 2] = (((b << 2) | ((c >> 6) & 0x03)) & 0x3F) + 35;
@@ -140,8 +140,8 @@ std::string Utils::UUEncode(const std::string& src)
 		}
 		else if(i < length - 1) {
 			// Only got 2 bytes to encode
-			register char a = src[i];
-			register char b = src[i + 1];
+			char a = src[i];
+			char b = src[i + 1];
 			uue[ui] = ((a >> 2) & 0x3F) + 35;
 			uue[ui + 1] = (((a << 4) | ((b >> 4) & 0x0F)) & 0x3F) + 35;
 			uue[ui + 2] = ((b << 2) & 0x3F) + 35;
@@ -149,7 +149,7 @@ std::string Utils::UUEncode(const std::string& src)
 		}
 		else {
 			// Only got 1 byte to encode
-			register char a = src[i];
+			char a = src[i];
 			uue[ui] = ((a >> 2) & 0x3F) + 35;
 			uue[ui + 1] = ((a << 4) & 0x3F) + 35;
 			uue[ui + 2] = '~';
@@ -173,18 +173,18 @@ RawBuff Utils::UUDecode(const std::string& src)
 
 	for(const char* uue = uuestart; uue < uueend; uue += 4) {
 		// Allways need first 2 chars
-		register char a = uue[0] - 35;
-		register char b = uue[1] - 35;
+		char a = uue[0] - 35;
+		char b = uue[1] - 35;
 		uud[uudlength++] = (a << 2) | (b >> 4);
 
 		if(uue[2] != '~') {
 			// Got at least another byte of encoded data
-			register char c = uue[2] - 35;
+			char c = uue[2] - 35;
 			uud[uudlength++] = ((b & 0x0F) << 4) | ((c & 0x3C) >> 2);
 
 			if(uue[3] != '~') {
 				// Got the full 3 bytes of encoded data
-				register char d = uue[3] - 35;
+				char d = uue[3] - 35;
 				uud[uudlength++] = ((c & 0x03) << 6) | d;
 			}
 		}
@@ -205,9 +205,9 @@ std::string Utils::Base64Encode(const std::string& src)
 	for(int i = 0; i < length; i += 3, bi += 4) {
 		if(i < length - 2) {
 			// Got 3 bytes to encode
-			register char a = src[i];
-			register char b = src[i + 1];
-			register char c = src[i + 2];
+			char a = src[i];
+			char b = src[i + 1];
+			char c = src[i + 2];
 			buff[bi] = c_base64Table[((a >> 2) & 0x3F)];
 			buff[bi + 1] = c_base64Table[(((a << 4) | ((b >> 4) & 0x0F)) & 0x3F)];
 			buff[bi + 2] = c_base64Table[(((b << 2) | ((c >> 6) & 0x03)) & 0x3F)];
@@ -215,8 +215,8 @@ std::string Utils::Base64Encode(const std::string& src)
 		}
 		else if(i < length - 1) {
 			// Only got 2 bytes to encode
-			register char a = src[i];
-			register char b = src[i + 1];
+			char a = src[i];
+			char b = src[i + 1];
 			buff[bi] = c_base64Table[((a >> 2) & 0x3F)];
 			buff[bi + 1] = c_base64Table[(((a << 4) | ((b >> 4) & 0x0F)) & 0x3F)];
 			buff[bi + 2] = c_base64Table[((b << 2) & 0x3F)];
@@ -224,7 +224,7 @@ std::string Utils::Base64Encode(const std::string& src)
 		}
 		else {
 			// Only got 1 byte to encode
-			register char a = src[i];
+			char a = src[i];
 			buff[bi] = c_base64Table[((a >> 2) & 0x3F)];
 			buff[bi + 1] = c_base64Table[((a << 4) & 0x3F)];
 			buff[bi + 2] = '=';
@@ -248,18 +248,18 @@ RawBuff Utils::Base64Decode(const std::string& src)
 
 	for(const char* enc = start; enc < end; enc += 4) {
 		// Allways need first 2 chars
-		register char a = base64DecodeChar(enc[0]);
-		register char b = base64DecodeChar(enc[1]);
+		char a = base64DecodeChar(enc[0]);
+		char b = base64DecodeChar(enc[1]);
 		decoded[dlength++] = (a << 2) | (b >> 4);
 
 		if(enc[2] != '=') {
 			// Got at least another byte of encoded data
-			register char c = base64DecodeChar(enc[2]);
+			char c = base64DecodeChar(enc[2]);
 			decoded[dlength++] = ((b & 0x0F) << 4) | ((c & 0x3C) >> 2);
 
 			if(enc[3] != '=') {
 				// Got the full 3 bytes of encoded data
-				register char d = base64DecodeChar(enc[3]);
+				char d = base64DecodeChar(enc[3]);
 				decoded[dlength++] = ((c & 0x03) << 6) | d;
 			}
 		}
@@ -280,9 +280,9 @@ std::string Utils::ModBase64Encode(const std::string& src)
 	for(int i = 0; i < length; i += 3, bi += 4) {
 		if(i < length - 2) {
 			// Got 3 bytes to encode
-			register char a = src[i];
-			register char b = src[i + 1];
-			register char c = src[i + 2];
+			char a = src[i];
+			char b = src[i + 1];
+			char c = src[i + 2];
 			buff[bi] = c_modBase64Table[((a >> 2) & 0x3F)];
 			buff[bi + 1] = c_modBase64Table[(((a << 4) | ((b >> 4) & 0x0F)) & 0x3F)];
 			buff[bi + 2] = c_modBase64Table[(((b << 2) | ((c >> 6) & 0x03)) & 0x3F)];
@@ -290,8 +290,8 @@ std::string Utils::ModBase64Encode(const std::string& src)
 		}
 		else if(i < length - 1) {
 			// Only got 2 bytes to encode
-			register char a = src[i];
-			register char b = src[i + 1];
+			char a = src[i];
+			char b = src[i + 1];
 			buff[bi] = c_modBase64Table[((a >> 2) & 0x3F)];
 			buff[bi + 1] = c_modBase64Table[(((a << 4) | ((b >> 4) & 0x0F)) & 0x3F)];
 			buff[bi + 2] = c_modBase64Table[((b << 2) & 0x3F)];
@@ -299,7 +299,7 @@ std::string Utils::ModBase64Encode(const std::string& src)
 		}
 		else {
 			// Only got 1 byte to encode
-			register char a = src[i];
+			char a = src[i];
 			buff[bi] = c_modBase64Table[((a >> 2) & 0x3F)];
 			buff[bi + 1] = c_modBase64Table[((a << 4) & 0x3F)];
 			buff[bi + 2] = '*';
@@ -323,18 +323,18 @@ RawBuff Utils::ModBase64Decode(const std::string& src)
 
 	for(const char* enc = start; enc < end; enc += 4) {
 		// Allways need first 2 chars
-		register char a = modBase64DecodeChar(enc[0]);
-		register char b = modBase64DecodeChar(enc[1]);
+		char a = modBase64DecodeChar(enc[0]);
+		char b = modBase64DecodeChar(enc[1]);
 		decoded[dlength++] = (a << 2) | (b >> 4);
 
 		if(enc[2] != '*') {
 			// Got at least another byte of encoded data
-			register char c = modBase64DecodeChar(enc[2]);
+			char c = modBase64DecodeChar(enc[2]);
 			decoded[dlength++] = ((b & 0x0F) << 4) | ((c & 0x3C) >> 2);
 
 			if(enc[3] != '*') {
 				// Got the full 3 bytes of encoded data
-				register char d = modBase64DecodeChar(enc[3]);
+				char d = modBase64DecodeChar(enc[3]);
 				decoded[dlength++] = ((c & 0x03) << 6) | d;
 			}
 		}
