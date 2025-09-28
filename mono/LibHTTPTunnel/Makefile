@@ -10,7 +10,7 @@
 
 SHELL=			/bin/sh
 OS=				$(shell uname -s)
-CC=				gmcs
+CC=				mcs
 
 LIBNAME=			HTTPTunnel
 
